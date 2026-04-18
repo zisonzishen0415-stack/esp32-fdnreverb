@@ -31,8 +31,8 @@ static esp_err_t es8388_init(void) {
     es8388_write(0x00, 0x80);
     es8388_write(0x00, 0x00);
 
-    // 设置为从模式，44.1kHz
-    es8388_write(0x01, 0x50);
+    // 设置为从模式，44.1kHz (bit 5 = 0 for slave mode)
+    es8388_write(0x01, 0x30);
 
     // ADC配置：使能，LINE IN
     es8388_write(0x02, 0xF3);
@@ -56,6 +56,8 @@ static esp_err_t es8388_init(void) {
 }
 
 esp_err_t audio_driver_init(void) {
+    esp_err_t ret;
+
     // I2C初始化
     i2c_config_t i2c_cfg = {
         .mode = I2C_MODE_MASTER,
@@ -65,11 +67,19 @@ esp_err_t audio_driver_init(void) {
         .scl_pullup_en = GPIO_PULLUP_ENABLE,
         .master.clk_speed = 100000
     };
-    i2c_param_config(I2C_NUM_0, &i2c_cfg);
-    i2c_driver_install(I2C_NUM_0, I2C_MODE_MASTER, 0, 0, 0);
+    ret = i2c_param_config(I2C_NUM_0, &i2c_cfg);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "I2C param config failed");
+        return ret;
+    }
+    ret = i2c_driver_install(I2C_NUM_0, I2C_MODE_MASTER, 0, 0, 0);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "I2C driver install failed");
+        return ret;
+    }
 
     // ES8388初始化
-    esp_err_t ret = es8388_init();
+    ret = es8388_init();
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "ES8388 init failed");
         return ret;
@@ -83,7 +93,7 @@ esp_err_t audio_driver_init(void) {
         .channel_format = I2S_CHANNEL_FMT_RIGHT_LEFT,
         .communication_format = I2S_COMM_FORMAT_STAND_I2S,
         .intr_alloc_flags = ESP_INTR_FLAG_LEVEL1,
-        .dma_buf_count = 2,
+        .dma_buf_count = 8,
         .dma_buf_len = AUDIO_BUF_SAMPLES * 2,
         .use_apll = true,
         .tx_desc_auto_clear = true
@@ -93,7 +103,8 @@ esp_err_t audio_driver_init(void) {
         .bck_io_num = I2S_BCK,
         .ws_io_num = I2S_WS,
         .data_out_num = I2S_DO,
-        .data_in_num = I2S_DI
+        .data_in_num = I2S_DI,
+        .mclk_io_num = 0  // GPIO 0 for MCLK on LyraT 4.3
     };
 
     ret = i2s_driver_install(I2S_NUM, &i2s_cfg, 0, NULL);
@@ -101,7 +112,11 @@ esp_err_t audio_driver_init(void) {
         ESP_LOGE(TAG, "I2S driver install failed");
         return ret;
     }
-    i2s_set_pin(I2S_NUM, &pin_cfg);
+    ret = i2s_set_pin(I2S_NUM, &pin_cfg);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "I2S set pin failed");
+        return ret;
+    }
 
     ESP_LOGI(TAG, "Audio driver initialized");
     return ESP_OK;
@@ -114,12 +129,18 @@ esp_err_t audio_driver_start(void) {
 
 esp_err_t audio_driver_read(int16_t *data, size_t samples) {
     size_t bytes_read;
-    i2s_read(I2S_NUM, data, samples * sizeof(int16_t), &bytes_read, portMAX_DELAY);
-    return ESP_OK;
+    esp_err_t ret = i2s_read(I2S_NUM, data, samples * sizeof(int16_t), &bytes_read, portMAX_DELAY);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "I2S read failed");
+    }
+    return ret;
 }
 
 esp_err_t audio_driver_write(int16_t *data, size_t samples) {
     size_t bytes_written;
-    i2s_write(I2S_NUM, data, samples * sizeof(int16_t), &bytes_written, portMAX_DELAY);
-    return ESP_OK;
+    esp_err_t ret = i2s_write(I2S_NUM, data, samples * sizeof(int16_t), &bytes_written, portMAX_DELAY);
+    if (ret != ESP_OK) {
+        ESP_LOGE(TAG, "I2S write failed");
+    }
+    return ret;
 }
