@@ -27,6 +27,13 @@ esp_err_t fdn_init(reverb_preset_t preset) {
     return ESP_OK;
 }
 
+void fdn_deinit(void) {
+    for (int i = 0; i < FDN_LINES; i++) {
+        free(delay_buffers[i]);
+        delay_buffers[i] = NULL;
+    }
+}
+
 void fdn_set_preset(reverb_preset_t preset) {
     const reverb_params_t *params = presets_get(preset);
     feedback = params->feedback;
