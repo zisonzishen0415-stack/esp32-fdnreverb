@@ -14,12 +14,16 @@ static const char *TAG = "main";
 static int16_t buf_a[AUDIO_BUF_SAMPLES];
 static int16_t buf_b[AUDIO_BUF_SAMPLES];
 static SemaphoreHandle_t buf_mutex;
+static SemaphoreHandle_t process_sem;  // Coordinates buffer access between tasks
 static volatile bool swap_ready = false;
 static reverb_preset_t active_preset;
 
 static void audio_task(void *arg) {
     audio_driver_start();
     while (1) {
+        // Wait for process_task to finish processing before using buffers
+        xSemaphoreTake(process_sem, portMAX_DELAY);
+
         audio_driver_read(buf_a, AUDIO_BUF_SAMPLES);
         audio_driver_write(buf_b, AUDIO_BUF_SAMPLES);
 
@@ -37,6 +41,10 @@ static void process_task(void *arg) {
             swap_ready = false;
         }
         xSemaphoreGive(buf_mutex);
+
+        // Signal that processing is done, audio_task can use buffers now
+        xSemaphoreGive(process_sem);
+
         vTaskDelay(pdMS_TO_TICKS(1));
     }
 }
@@ -59,6 +67,17 @@ void app_main(void) {
     ESP_LOGI(TAG, "FDN Reverb starting...");
 
     buf_mutex = xSemaphoreCreateMutex();
+    if (buf_mutex == NULL) {
+        ESP_LOGE(TAG, "Failed to create buffer mutex");
+        return;
+    }
+
+    process_sem = xSemaphoreCreateBinary();
+    if (process_sem == NULL) {
+        ESP_LOGE(TAG, "Failed to create process semaphore");
+        return;
+    }
+    xSemaphoreGive(process_sem);  // Initially available so audio_task can start
 
     active_preset = REVERB_ROOM;
     esp_err_t ret = audio_driver_init();
