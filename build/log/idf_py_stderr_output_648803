@@ -1,0 +1,1006 @@
+Command: cmake -G Ninja -B /home/zison/development/fdnreverb/build -DPYTHON_DEPS_CHECKED=1 -DPYTHON=/home/zison/.espressif/tools/python/v6.0/venv/bin/python -DESP_PLATFORM=1 -DCCACHE_ENABLE=False /home/zison/development/fdnreverb
+Configuration Report                                                            
+ ────────────────────────────────────────────────────────────────────────────── 
+   Parser Version: 1                                                            
+   Verbosity: default                                                           
+   Defaults policy: sdkconfig                                                   
+   Status: Finished with notifications                                          
+                                                                                
+  Multiple Assignments                                                          
+   ─────────────────────────────────────                                        
+    Symbol ADC_CALI_EFUSE_TP_ENABLE:                                            
+        y (user-set value)                                                      
+        y (user-set value)                                                      
+        -> using y                                                              
+    Symbol ADC_CALI_EFUSE_VREF_ENABLE:                                          
+        y (user-set value)                                                      
+        y (user-set value)                                                      
+        -> using y                                                              
+    Symbol ADC_CALI_LUT_ENABLE:                                                 
+        y (user-set value)                                                      
+        y (user-set value)                                                      
+        -> using y                                                              
+    Symbol ADC_DISABLE_DAC_OUTPUT:                                              
+        y (user-set value)                                                      
+        y (user-set value)                                                      
+        -> using y                                                              
+   ─────────────────────────────────────                                        
+  Disabled Symbols/Choices With User-Set Value                                  
+   ──────────────────────────────────────────────────────────────────────────   
+    * SOC_CAPS_ECO_VER_MAX (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 301 from /tmp/kconfgen_tmpgsd4ks6_                      
+    * SOC_ADC_SUPPORTED (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_DAC_SUPPORTED (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_UART_SUPPORTED (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_MCPWM_SUPPORTED (defined at                                           
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_GPTIMER_SUPPORTED (defined at                                         
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SDMMC_HOST_SUPPORTED (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_BT_SUPPORTED (defined at                                              
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_PCNT_SUPPORTED (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_PHY_SUPPORTED (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_WIFI_SUPPORTED (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SDIO_SLAVE_SUPPORTED (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_TWAI_SUPPORTED (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_EFUSE_SUPPORTED (defined at                                           
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_EMAC_SUPPORTED (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_ULP_SUPPORTED (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_CCOMP_TIMER_SUPPORTED (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_RTC_FAST_MEM_SUPPORTED (defined at                                    
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_RTC_SLOW_MEM_SUPPORTED (defined at                                    
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_RTC_MEM_SUPPORTED (defined at                                         
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_I2S_SUPPORTED (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_LCD_I80_SUPPORTED (defined at                                         
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_RMT_SUPPORTED (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SDM_SUPPORTED (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_GPSPI_SUPPORTED (defined at                                           
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_LEDC_SUPPORTED (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_I2C_SUPPORTED (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SUPPORT_COEXISTENCE (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_AES_SUPPORTED (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_MPI_SUPPORTED (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SHA_SUPPORTED (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_FLASH_ENC_SUPPORTED (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SECURE_BOOT_SUPPORTED (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_TOUCH_SENSOR_SUPPORTED (defined at                                    
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_BOD_SUPPORTED (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_ULP_FSM_SUPPORTED (defined at                                         
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_CLK_TREE_SUPPORTED (defined at                                        
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_MPU_SUPPORTED (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_WDT_SUPPORTED (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SPI_FLASH_SUPPORTED (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_RNG_SUPPORTED (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_LIGHT_SLEEP_SUPPORTED (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_DEEP_SLEEP_SUPPORTED (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_LP_PERIPH_SHARE_INTERRUPT (defined at                                 
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_PM_SUPPORTED (defined at                                              
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_DPORT_WORKAROUND_DIS_INTERRUPT_LVL (defined at                        
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 5 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_XTAL_SUPPORT_26M (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_XTAL_SUPPORT_40M (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_ADC_RTC_CTRL_SUPPORTED (defined at                                    
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_ADC_DIG_CTRL_SUPPORTED (defined at                                    
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_ADC_DMA_SUPPORTED (defined at                                         
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_ADC_PERIPH_NUM (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 2 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_ADC_MAX_CHANNEL_NUM (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 10 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_ADC_ATTEN_NUM (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 4 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_ADC_DIGI_CONTROLLER_NUM (defined at                                   
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 2 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_ADC_PATT_LEN_MAX (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 16 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_ADC_DIGI_MIN_BITWIDTH (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 9 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_ADC_DIGI_MAX_BITWIDTH (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 12 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_ADC_DIGI_RESULT_BYTES (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 2 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_ADC_DIGI_DATA_BYTES_PER_CONV (defined at                              
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 4 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_ADC_DIGI_MONITOR_NUM (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 0 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_ADC_SAMPLE_FREQ_THRES_HIGH (defined at                                
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 2 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_ADC_SAMPLE_FREQ_THRES_LOW (defined at                                 
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 20 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_ADC_RTC_MIN_BITWIDTH (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 9 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_ADC_RTC_MAX_BITWIDTH (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 12 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_ADC_SHARED_POWER (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_BROWNOUT_RESET_SUPPORTED (defined at                                  
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SHARED_IDCACHE_SUPPORTED (defined at                                  
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_IDCACHE_PER_CORE (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_CPU_CORES_NUM (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 2 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_CPU_INTR_NUM (defined at                                              
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 32 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_CPU_HAS_FPU (defined at                                               
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_HP_CPU_HAS_MULTIPLE_CORES (defined at                                 
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_CPU_BREAKPOINTS_NUM (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 2 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_CPU_WATCHPOINTS_NUM (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 2 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_CPU_WATCHPOINT_MAX_REGION_SIZE (defined at                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 0x40 from /tmp/kconfgen_tmpgsd4ks6_                     
+    * SOC_DAC_CHAN_NUM (defined at                                              
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 2 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_DAC_RESOLUTION (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 8 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_DAC_DMA_16BIT_ALIGN (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_GPIO_PORT (defined at                                                 
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 1 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_GPIO_PIN_COUNT (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 40 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_GPIO_VALID_GPIO_MASK (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 0xFFFFFFFFFF from /tmp/kconfgen_tmpgsd4ks6_             
+    * SOC_GPIO_IN_RANGE_MAX (defined at                                         
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 39 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_GPIO_OUT_RANGE_MAX (defined at                                        
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 33 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_GPIO_VALID_DIGITAL_IO_PAD_MASK (defined at                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 0xEF0FEA from /tmp/kconfgen_tmpgsd4ks6_                 
+    * SOC_GPIO_CLOCKOUT_BY_IO_MUX (defined at                                   
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_GPIO_CLOCKOUT_CHANNEL_NUM (defined at                                 
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 3 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_I2C_NUM (defined at                                                   
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 2 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_HP_I2C_NUM (defined at                                                
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 2 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_I2C_SUPPORT_APB (defined at                                           
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_I2C_SUPPORT_10BIT_ADDR (defined at                                    
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_I2C_SUPPORT_SLAVE (defined at                                         
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_I2C_STOP_INDEPENDENT (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_I2S_HW_VERSION_1 (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_I2S_SUPPORTS_APLL (defined at                                         
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_I2S_SUPPORTS_PDM (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_I2S_SUPPORTS_PDM_TX (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_I2S_SUPPORTS_PCM2PDM (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_I2S_SUPPORTS_PDM_RX (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_I2S_SUPPORTS_PDM2PCM (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_I2S_PDM_MAX_TX_LINES (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 1 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_I2S_PDM_MAX_RX_LINES (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 1 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_LEDC_HAS_TIMER_SPECIFIC_MUX (defined at                               
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_LEDC_SUPPORT_APB_CLOCK (defined at                                    
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_LEDC_SUPPORT_REF_TICK (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_LEDC_SUPPORT_HS_MODE (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_LEDC_TIMER_NUM (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 4 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_LEDC_CHANNEL_NUM (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 8 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_LEDC_TIMER_BIT_WIDTH (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 20 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_MMU_PERIPH_NUM (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 2 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_MMU_LINEAR_ADDRESS_REGION_NUM (defined at                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 3 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_MPU_MIN_REGION_SIZE (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 0x20000000 from /tmp/kconfgen_tmpgsd4ks6_               
+    * SOC_MPU_REGIONS_MAX_NUM (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 8 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_RMT_MEM_WORDS_PER_CHANNEL (defined at                                 
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 64 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_RTCIO_PIN_COUNT (defined at                                           
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 18 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_RTCIO_INPUT_OUTPUT_SUPPORTED (defined at                              
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_RTCIO_HOLD_SUPPORTED (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_RTCIO_WAKE_SUPPORTED (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SPI_HD_BOTH_INOUT_SUPPORTED (defined at                               
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SPI_AS_CS_SUPPORTED (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SPI_PERIPH_NUM (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 3 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SPI_DMA_CHAN_NUM (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 2 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SPI_MAX_CS_NUM (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 3 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SPI_SUPPORT_CLK_APB (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SPI_MAXIMUM_BUFFER_SIZE (defined at                                   
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 64 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_SPI_MAX_PRE_DIVIDER (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 8192 from /tmp/kconfgen_tmpgsd4ks6_                     
+    * SOC_MEMSPI_SRC_FREQ_80M_SUPPORTED (defined at                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_MEMSPI_SRC_FREQ_40M_SUPPORTED (defined at                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_MEMSPI_SRC_FREQ_26M_SUPPORTED (defined at                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_MEMSPI_SRC_FREQ_20M_SUPPORTED (defined at                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_LP_TIMER_BIT_WIDTH_LO (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 32 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_LP_TIMER_BIT_WIDTH_HI (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 16 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_TOUCH_SENSOR_VERSION (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 1 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_TOUCH_MIN_CHAN_ID (defined at                                         
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 0 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_TOUCH_MAX_CHAN_ID (defined at                                         
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 9 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_TOUCH_SUPPORT_SLEEP_WAKEUP (defined at                                
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_TOUCH_SAMPLE_CFG_NUM (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 1 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_TWAI_CONTROLLER_NUM (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 1 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_TWAI_MASK_FILTER_NUM (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 1 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_UART_NUM (defined at                                                  
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 3 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_UART_HP_NUM (defined at                                               
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 3 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_UART_SUPPORT_APB_CLK (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_UART_SUPPORT_REF_TICK (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_UART_FIFO_LEN (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 128 from /tmp/kconfgen_tmpgsd4ks6_                      
+    * SOC_UART_BITRATE_MAX (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 5000000 from /tmp/kconfgen_tmpgsd4ks6_                  
+    * SOC_UART_WAKEUP_SUPPORT_ACTIVE_THRESH_MODE (defined at                    
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SPIRAM_SUPPORTED (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SPI_MEM_SUPPORT_CONFIG_GPIO_BY_EFUSE (defined at                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SHA_SUPPORT_PARALLEL_ENG (defined at                                  
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SHA_ENDIANNESS_BE (defined at                                         
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SHA_SUPPORT_SHA1 (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SHA_SUPPORT_SHA256 (defined at                                        
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SHA_SUPPORT_SHA384 (defined at                                        
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SHA_SUPPORT_SHA512 (defined at                                        
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_MPI_MEM_BLOCKS_NUM (defined at                                        
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 4 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_MPI_OPERATIONS_NUM (defined at                                        
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 1 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_RSA_MAX_BIT_LEN (defined at                                           
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 4096 from /tmp/kconfgen_tmpgsd4ks6_                     
+    * SOC_AES_SUPPORT_AES_128 (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_AES_SUPPORT_AES_192 (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_AES_SUPPORT_AES_256 (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SECURE_BOOT_V1 (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_EFUSE_SECURE_BOOT_KEY_DIGESTS (defined at                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 1 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_FLASH_ENCRYPTED_XTS_AES_BLOCK_MAX (defined at                         
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 32 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_PHY_DIG_REGS_MEM_SIZE (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 21 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SOC_PM_SUPPORT_EXT0_WAKEUP (defined at                                    
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_PM_SUPPORT_EXT1_WAKEUP (defined at                                    
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_PM_SUPPORT_EXT_WAKEUP (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_PM_SUPPORT_TOUCH_SENSOR_WAKEUP (defined at                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_PM_SUPPORT_RTC_PERIPH_PD (defined at                                  
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_PM_SUPPORT_RTC_FAST_MEM_PD (defined at                                
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_PM_SUPPORT_RTC_SLOW_MEM_PD (defined at                                
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_PM_SUPPORT_RC_FAST_PD (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_PM_SUPPORT_VDDSDIO_PD (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_PM_SUPPORT_MODEM_PD (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_CONFIGURABLE_VDDSDIO_SUPPORTED (defined at                            
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_PM_MODEM_PD_BY_SW (defined at                                         
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_CLK_APLL_SUPPORTED (defined at                                        
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_CLK_RC_FAST_D256_SUPPORTED (defined at                                
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_RTC_SLOW_CLK_SUPPORT_RC_FAST_D256 (defined at                         
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_CLK_RC_FAST_SUPPORT_CALIBRATION (defined at                           
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_CLK_XTAL32K_SUPPORTED (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_CLK_LP_FAST_SUPPORT_XTAL_D4 (defined at                               
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SDMMC_USE_IOMUX (defined at                                           
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_SDMMC_NUM_SLOTS (defined at                                           
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value 2 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_WIFI_WAPI_SUPPORT (defined at                                         
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_WIFI_CSI_SUPPORT (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_WIFI_MESH_SUPPORT (defined at                                         
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_WIFI_SUPPORT_VARIABLE_BEACON_WINDOW (defined at                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_WIFI_NAN_SUPPORT (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_BLE_SUPPORTED (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_BLE_MESH_SUPPORTED (defined at                                        
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_BT_CLASSIC_SUPPORTED (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_BLUFI_SUPPORTED (defined at                                           
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_BT_H2C_ENC_KEY_CTRL_ENH_VSC_SUPPORTED (defined at                     
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_BLE_MULTI_CONN_OPTIMIZATION (defined at                               
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_ULP_HAS_ADC (defined at                                               
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_PHY_COMBO_MODULE (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SOC_EMAC_RMII_CLK_OUT_INTERNAL_LOOPBACK (defined at                       
+    /home/zison/.espressif/v6.0/esp-idf/./components/soc/esp32/include/soc/…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * IDF_CMAKE (defined at /home/zison/.espressif/v6.0/esp-idf/Kconfig:9)      
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * IDF_TOOLCHAIN (defined at                                                 
+    /home/zison/.espressif/v6.0/esp-idf/Kconfig:39) with user-set value gcc     
+    from /tmp/kconfgen_tmpgsd4ks6_                                              
+    * IDF_TOOLCHAIN_GCC (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/Kconfig:51) with user-set value y       
+    from /tmp/kconfgen_tmpgsd4ks6_                                              
+    * IDF_TARGET_ARCH_XTENSA (defined at                                        
+    /home/zison/.espressif/v6.0/esp-idf/Kconfig:59) with user-set value y       
+    from /tmp/kconfgen_tmpgsd4ks6_                                              
+    * IDF_TARGET_ARCH (defined at                                               
+    /home/zison/.espressif/v6.0/esp-idf/Kconfig:63) with user-set value         
+    xtensa from /tmp/kconfgen_tmpgsd4ks6_                                       
+    * IDF_TARGET (defined at /home/zison/.espressif/v6.0/esp-idf/Kconfig:68)    
+    with user-set value esp32 from /tmp/kconfgen_tmpgsd4ks6_                    
+    * IDF_INIT_VERSION (defined at                                              
+    /home/zison/.espressif/v6.0/esp-idf/Kconfig:76) with user-set value         
+    5.5.2 from /tmp/kconfgen_tmpgsd4ks6_                                        
+    * IDF_TARGET_ESP32 (defined at                                              
+    /home/zison/.espressif/v6.0/esp-idf/Kconfig:82) with user-set value y       
+    from /tmp/kconfgen_tmpgsd4ks6_                                              
+    * IDF_FIRMWARE_CHIP_ID (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/Kconfig:158) with user-set value        
+    0x0000 from /tmp/kconfgen_tmpgsd4ks6_                                       
+    * APP_BUILD_GENERATE_BINARIES (defined at                                   
+    /home/zison/.espressif/v6.0/esp-idf/Kconfig:255) with user-set value y      
+    from /tmp/kconfgen_tmpgsd4ks6_                                              
+    * APP_BUILD_BOOTLOADER (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/Kconfig:258) with user-set value y      
+    from /tmp/kconfgen_tmpgsd4ks6_                                              
+    * APP_BUILD_USE_FLASH_SECTIONS (defined at                                  
+    /home/zison/.espressif/v6.0/esp-idf/Kconfig:271) with user-set value y      
+    from /tmp/kconfgen_tmpgsd4ks6_                                              
+    * BOOTLOADER_OFFSET_IN_FLASH (defined at                                    
+    /home/zison/.espressif/v6.0/esp-idf/components/bootloader/Kconfig.projb…    
+    with user-set value 0x1000 from /tmp/kconfgen_tmpgsd4ks6_                   
+    * BOOTLOADER_LOG_VERSION (defined at                                        
+    /home/zison/.espressif/v6.0/esp-idf/components/bootloader/Kconfig.log:1…    
+    with user-set value 1 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * BOOTLOADER_LOG_LEVEL (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/components/bootloader/Kconfig.log:4…    
+    with user-set value 3 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * BOOTLOADER_LOG_MODE_TEXT_EN (defined at                                   
+    /home/zison/.espressif/v6.0/esp-idf/components/bootloader/Kconfig.log.s…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * BOOTLOADER_RESERVE_RTC_SIZE (defined at                                   
+    /home/zison/.espressif/v6.0/esp-idf/components/bootloader/Kconfig.projb…    
+    with user-set value 0 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SECURE_BOOT_V1_SUPPORTED (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/components/bootloader/Kconfig.projb…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_ROM_HAS_CRC_LE (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_rom/./esp32//Kconfig…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_ROM_HAS_CRC_BE (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_rom/./esp32//Kconfig…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_ROM_HAS_MZ_CRC32 (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_rom/./esp32//Kconfig…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_ROM_HAS_JPEG_DECODE (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_rom/./esp32//Kconfig…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_ROM_HAS_UART_BUF_SWITCH (defined at                                   
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_rom/./esp32//Kconfig…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_ROM_NEEDS_SWSETUP_WORKAROUND (defined at                              
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_rom/./esp32//Kconfig…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_ROM_HAS_NEWLIB (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_rom/./esp32//Kconfig…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_ROM_HAS_NEWLIB_NANO_FORMAT (defined at                                
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_rom/./esp32//Kconfig…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_ROM_HAS_NEWLIB_32BIT_TIME (defined at                                 
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_rom/./esp32//Kconfig…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_ROM_HAS_SW_FLOAT (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_rom/./esp32//Kconfig…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_ROM_USB_OTG_NUM (defined at                                           
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_rom/./esp32//Kconfig…    
+    with user-set value -1 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * ESP_ROM_USB_SERIAL_DEVICE_NUM (defined at                                 
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_rom/./esp32//Kconfig…    
+    with user-set value -1 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * ESP_ROM_SUPPORT_DEEP_SLEEP_WAKEUP_STUB (defined at                        
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_rom/./esp32//Kconfig…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_ROM_HAS_OUTPUT_PUTC_FUNC (defined at                                  
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_rom/./esp32//Kconfig…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESPTOOLPY_FLASHMODE (defined at                                           
+    /home/zison/.espressif/v6.0/esp-idf/components/esptool_py/Kconfig.projb…    
+    with user-set value dio from /tmp/kconfgen_tmpgsd4ks6_                      
+    * ESPTOOLPY_FLASHFREQ (defined at                                           
+    /home/zison/.espressif/v6.0/esp-idf/components/esptool_py/Kconfig.projb…    
+    with user-set value 40m from /tmp/kconfgen_tmpgsd4ks6_                      
+    * ESPTOOLPY_FLASHSIZE (defined at                                           
+    /home/zison/.espressif/v6.0/esp-idf/components/esptool_py/Kconfig.projb…    
+    with user-set value 2MB from /tmp/kconfgen_tmpgsd4ks6_                      
+    * ESPTOOLPY_BEFORE (defined at                                              
+    /home/zison/.espressif/v6.0/esp-idf/components/esptool_py/Kconfig.projb…    
+    with user-set value default_reset from /tmp/kconfgen_tmpgsd4ks6_            
+    * ESPTOOLPY_AFTER (defined at                                               
+    /home/zison/.espressif/v6.0/esp-idf/components/esptool_py/Kconfig.projb…    
+    with user-set value hard_reset from /tmp/kconfgen_tmpgsd4ks6_               
+    * ESPTOOLPY_MONITOR_BAUD (defined at                                        
+    /home/zison/.espressif/v6.0/esp-idf/components/esptool_py/Kconfig.projb…    
+    with user-set value 115200 from /tmp/kconfgen_tmpgsd4ks6_                   
+    * PARTITION_TABLE_CUSTOM_FILENAME (defined at                               
+    /home/zison/.espressif/v6.0/esp-idf/components/partition_table/Kconfig.…    
+    with user-set value partitions.csv from /tmp/kconfgen_tmpgsd4ks6_           
+    * PARTITION_TABLE_FILENAME (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/components/partition_table/Kconfig.…    
+    with user-set value partitions_singleapp.csv from                           
+    /tmp/kconfgen_tmpgsd4ks6_                                                   
+    * COMPILER_OPTIMIZATION_ASSERTION_LEVEL (defined at                         
+    /home/zison/.espressif/v6.0/esp-idf/Kconfig:459) with user-set value 2      
+    from /tmp/kconfgen_tmpgsd4ks6_                                              
+    * COMPILER_RT_LIB_NAME (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/Kconfig:665) with user-set value gcc    
+    from /tmp/kconfgen_tmpgsd4ks6_                                              
+    * EFUSE_MAX_BLK_LEN (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/components/efuse/Kconfig:66) with       
+    user-set value 192 from /tmp/kconfgen_tmpgsd4ks6_                           
+    * ESP_TLS_DYN_BUF_STRATEGY_SUPPORTED (defined at                            
+    /home/zison/.espressif/v6.0/esp-idf/components/esp-tls/Kconfig:113) with    
+    user-set value y from /tmp/kconfgen_tmpgsd4ks6_                             
+    * ESP_COEX_ENABLED (defined at                                              
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_coex/Kconfig:4) with     
+    user-set value y from /tmp/kconfgen_tmpgsd4ks6_                             
+    * GPTIMER_OBJ_CACHE_SAFE (defined at                                        
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_driver_gptimer/Kconf…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * MCPWM_OBJ_CACHE_SAFE (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_driver_mcpwm/Kconfig…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * RMT_OBJ_CACHE_SAFE (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_driver_rmt/Kconfig:5…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ETH_ENABLED (defined at                                                   
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_eth/Kconfig:4) with      
+    user-set value y from /tmp/kconfgen_tmpgsd4ks6_                             
+    * ESP_GDBSTUB_ENABLED (defined at                                           
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_gdbstub/Kconfig:5)       
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP32_REV_MIN (defined at                                                 
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/./port/es…    
+    with user-set value 0 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP32_REV_MIN_FULL (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/./port/es…    
+    with user-set value 0 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_REV_MIN_FULL (defined at                                              
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/./port/es…    
+    with user-set value 0 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP32_REV_MAX_FULL (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/./port/es…    
+    with user-set value 399 from /tmp/kconfgen_tmpgsd4ks6_                      
+    * ESP_REV_MAX_FULL (defined at                                              
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/./port/es…    
+    with user-set value 399 from /tmp/kconfgen_tmpgsd4ks6_                      
+    * ESP_EFUSE_BLOCK_REV_MAX_FULL (defined at                                  
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/./port/es…    
+    with user-set value 99 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * ESP_MAC_ADDR_UNIVERSE_WIFI_STA (defined at                                
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/Kconfig:2…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_MAC_ADDR_UNIVERSE_WIFI_AP (defined at                                 
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/Kconfig:3…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_MAC_ADDR_UNIVERSE_BT (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/Kconfig:3…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_MAC_ADDR_UNIVERSE_ETH (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/Kconfig:3…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_MAC_UNIVERSAL_MAC_ADDRESSES_FOUR (defined at                          
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/Kconfig:4…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_MAC_UNIVERSAL_MAC_ADDRESSES (defined at                               
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/Kconfig:5…    
+    with user-set value 4 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP32_UNIVERSAL_MAC_ADDRESSES (defined at                                 
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/./port/es…    
+    with user-set value 4 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_SLEEP_RTC_BUS_ISO_WORKAROUND (defined at                              
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/Kconfig:1…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * XTAL_FREQ (defined at                                                     
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/./port/es…    
+    with user-set value 40 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * ESP_BROWNOUT_DET_LVL (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/./power_s…    
+    with user-set value 0 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_BROWNOUT_USE_INTR (defined at                                         
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/./power_s…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_SPI_BUS_LOCK_ISR_FUNCS_IN_IRAM (defined at                            
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/Kconfig:2…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_INTR_IN_IRAM (defined at                                              
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_hw_support/Kconfig:3…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * LIBC_MISC_IN_IRAM (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_libc/Kconfig:45) with    
+    user-set value y from /tmp/kconfgen_tmpgsd4ks6_                             
+    * ESP_NETIF_USES_TCPIP_WITH_BSD_API (defined at                             
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_netif/Kconfig:52)        
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_NETIF_RECEIVE_REPORT_ERRORS (defined at                               
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_netif/Kconfig:62)        
+    with user-set value n from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_PHY_ENABLED (defined at                                               
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_phy/Kconfig:3) with      
+    user-set value y from /tmp/kconfgen_tmpgsd4ks6_                             
+    * ESP_PHY_MAX_TX_POWER (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_phy/Kconfig:92) with     
+    user-set value 20 from /tmp/kconfgen_tmpgsd4ks6_                            
+    * ESP_PHY_CALIBRATION_MODE (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_phy/Kconfig:154) with    
+    user-set value 0 from /tmp/kconfgen_tmpgsd4ks6_                             
+    * ESP_ROM_PRINT_IN_IRAM (defined at                                         
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_rom/Kconfig:3) with      
+    user-set value y from /tmp/kconfgen_tmpgsd4ks6_                             
+    * ESP_CONSOLE_UART (defined at                                              
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_stdio/Kconfig:63)        
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_CONSOLE_UART_NUM (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_stdio/Kconfig:87)        
+    with user-set value 0 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_CONSOLE_ROM_SERIAL_PORT_NUM (defined at                               
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_stdio/Kconfig:94)        
+    with user-set value 0 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_CONSOLE_UART_BAUDRATE (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_stdio/Kconfig:150)       
+    with user-set value 115200 from /tmp/kconfgen_tmpgsd4ks6_                   
+    * ESP_DEFAULT_CPU_FREQ_MHZ (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_system/./port/soc/es…    
+    with user-set value 160 from /tmp/kconfgen_tmpgsd4ks6_                      
+    * ESP32_TRACEMEM_RESERVE_DRAM (defined at                                   
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_system/./port/soc/es…    
+    with user-set value 0x0 from /tmp/kconfgen_tmpgsd4ks6_                      
+    * ESP_SYSTEM_IN_IRAM (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_system/Kconfig:12)       
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_MAIN_TASK_AFFINITY (defined at                                        
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_system/Kconfig:257)      
+    with user-set value 0x0 from /tmp/kconfgen_tmpgsd4ks6_                      
+    * ESP_IPC_ENABLE (defined at                                                
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_system/Kconfig:477)      
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_IPC_ISR_ENABLE (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_system/Kconfig:502)      
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_TIMER_IN_IRAM (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_timer/Kconfig:3) with    
+    user-set value y from /tmp/kconfgen_tmpgsd4ks6_                             
+    * ESP_TIME_FUNCS_USE_RTC_TIMER (defined at                                  
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_timer/Kconfig:16)        
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_TIME_FUNCS_USE_ESP_TIMER (defined at                                  
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_timer/Kconfig:19)        
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_TIMER_TASK_AFFINITY (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_timer/Kconfig:54)        
+    with user-set value 0x0 from /tmp/kconfgen_tmpgsd4ks6_                      
+    * ESP_TIMER_IMPL_TG0_LAC (defined at                                        
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_timer/Kconfig:115)       
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * APPTRACE_LOCK_ENABLE (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/components/app_trace/Kconfig.apptra…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * ESP_WIFI_ENABLED (defined at                                              
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_wifi/Kconfig:4) with     
+    user-set value y from /tmp/kconfgen_tmpgsd4ks6_                             
+    * ESP_WIFI_TX_BUFFER_TYPE (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_wifi/Kconfig:84) with    
+    user-set value 1 from /tmp/kconfgen_tmpgsd4ks6_                             
+    * ESP_WIFI_DYNAMIC_RX_MGMT_BUF (defined at                                  
+    /home/zison/.espressif/v6.0/esp-idf/components/esp_wifi/Kconfig:150)        
+    with user-set value 0 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * FATFS_CODEPAGE (defined at                                                
+    /home/zison/.espressif/v6.0/esp-idf/components/fatfs/Kconfig:92) with       
+    user-set value 437 from /tmp/kconfgen_tmpgsd4ks6_                           
+    * FREERTOS_TIMER_SERVICE_TASK_CORE_AFFINITY (defined at                     
+    /home/zison/.espressif/v6.0/esp-idf/components/freertos/Kconfig:204)        
+    with user-set value 0x7FFFFFFF from /tmp/kconfgen_tmpgsd4ks6_               
+    * FREERTOS_TICK_SUPPORT_CORETIMER (defined at                               
+    /home/zison/.espressif/v6.0/esp-idf/components/freertos/Kconfig:458)        
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * FREERTOS_SYSTICK_USES_CCOUNT (defined at                                  
+    /home/zison/.espressif/v6.0/esp-idf/components/freertos/Kconfig:511)        
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * FREERTOS_PORT (defined at                                                 
+    /home/zison/.espressif/v6.0/esp-idf/components/freertos/Kconfig:603)        
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * FREERTOS_NO_AFFINITY (defined at                                          
+    /home/zison/.espressif/v6.0/esp-idf/components/freertos/Kconfig:608)        
+    with user-set value 0x7FFFFFFF from /tmp/kconfgen_tmpgsd4ks6_               
+    * FREERTOS_SUPPORT_STATIC_ALLOCATION (defined at                            
+    /home/zison/.espressif/v6.0/esp-idf/components/freertos/Kconfig:616)        
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * FREERTOS_DEBUG_OCDAWARE (defined at                                       
+    /home/zison/.espressif/v6.0/esp-idf/components/freertos/Kconfig:623)        
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * FREERTOS_NUMBER_OF_CORES (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/components/freertos/Kconfig:628)        
+    with user-set value 2 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * HAL_DEFAULT_ASSERTION_LEVEL (defined at                                   
+    /home/zison/.espressif/v6.0/esp-idf/components/hal/Kconfig:27) with         
+    user-set value 2 from /tmp/kconfgen_tmpgsd4ks6_                             
+    * LOG_VERSION (defined at                                                   
+    /home/zison/.espressif/v6.0/esp-idf/components/log/Kconfig:42) with         
+    user-set value 1 from /tmp/kconfgen_tmpgsd4ks6_                             
+    * LOG_DEFAULT_LEVEL (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/components/log/./Kconfig.level:32)      
+    with user-set value 3 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * LOG_MAXIMUM_LEVEL (defined at                                             
+    /home/zison/.espressif/v6.0/esp-idf/components/log/./Kconfig.level:78)      
+    with user-set value 3 from /tmp/kconfgen_tmpgsd4ks6_                        
+    * LOG_MODE_TEXT_EN (defined at                                              
+    /home/zison/.espressif/v6.0/esp-idf/components/log/./Kconfig.settings:3)    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * LOG_IN_IRAM (defined at                                                   
+    /home/zison/.espressif/v6.0/esp-idf/components/log/Kconfig:55) with         
+    user-set value y from /tmp/kconfgen_tmpgsd4ks6_                             
+    * LWIP_TCPIP_TASK_AFFINITY (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/components/lwip/Kconfig:920) with       
+    user-set value 0x7FFFFFFF from /tmp/kconfgen_tmpgsd4ks6_                    
+    * MBEDTLS_TLS_SERVER (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/components/mbedtls/Kconfig:589) with    
+    user-set value y from /tmp/kconfgen_tmpgsd4ks6_                             
+    * MBEDTLS_TLS_CLIENT (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/components/mbedtls/Kconfig:592) with    
+    user-set value y from /tmp/kconfgen_tmpgsd4ks6_                             
+    * ESP_PROTOCOMM_SUPPORT_SECURITY_PATCH_VERSION (defined at                  
+    /home/zison/.espressif/v6.0/esp-idf/components/protocomm/Kconfig:34)        
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * PTHREAD_TASK_CORE_DEFAULT (defined at                                     
+    /home/zison/.espressif/v6.0/esp-idf/components/pthread/Kconfig:37) with     
+    user-set value -1 from /tmp/kconfgen_tmpgsd4ks6_                            
+    * MMU_PAGE_SIZE_64KB (defined at                                            
+    /home/zison/.espressif/v6.0/esp-idf/components/soc/Kconfig:25) with         
+    user-set value y from /tmp/kconfgen_tmpgsd4ks6_                             
+    * MMU_PAGE_MODE (defined at                                                 
+    /home/zison/.espressif/v6.0/esp-idf/components/soc/Kconfig:30) with         
+    user-set value 64KB from /tmp/kconfgen_tmpgsd4ks6_                          
+    * MMU_PAGE_SIZE (defined at                                                 
+    /home/zison/.espressif/v6.0/esp-idf/components/soc/Kconfig:37) with         
+    user-set value 0x10000 from /tmp/kconfgen_tmpgsd4ks6_                       
+    * SPI_FLASH_BROWNOUT_RESET (defined at                                      
+    /home/zison/.espressif/v6.0/esp-idf/components/spi_flash/Kconfig:16)        
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SPI_FLASH_PLACE_FUNCTIONS_IN_IRAM (defined at                             
+    /home/zison/.espressif/v6.0/esp-idf/components/spi_flash/Kconfig:179)       
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SPI_FLASH_VENDOR_XMC_SUPPORT_ENABLED (defined at                          
+    /home/zison/.espressif/v6.0/esp-idf/components/spi_flash/./esp32/Kconfi…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SPI_FLASH_VENDOR_GD_SUPPORT_ENABLED (defined at                           
+    /home/zison/.espressif/v6.0/esp-idf/components/spi_flash/./esp32/Kconfi…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SPI_FLASH_VENDOR_ISSI_SUPPORT_ENABLED (defined at                         
+    /home/zison/.espressif/v6.0/esp-idf/components/spi_flash/./esp32/Kconfi…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SPI_FLASH_VENDOR_MXIC_SUPPORT_ENABLED (defined at                         
+    /home/zison/.espressif/v6.0/esp-idf/components/spi_flash/./esp32/Kconfi…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * SPI_FLASH_VENDOR_WINBOND_SUPPORT_ENABLED (defined at                      
+    /home/zison/.espressif/v6.0/esp-idf/components/spi_flash/./esp32/Kconfi…    
+    with user-set value y from /tmp/kconfgen_tmpgsd4ks6_                        
+    * WL_SECTOR_SIZE (defined at                                                
+    /home/zison/.espressif/v6.0/esp-idf/components/wear_levelling/Kconfig:2…    
+    with user-set value 4096 from /tmp/kconfgen_tmpgsd4ks6_                     
+    * <choice APPTRACE_DESTINATION> (defined at                                 
+    /home/zison/.espressif/v6.0/esp-idf/components/app_trace/Kconfig.apptra…    
+    with all choice symbols disabled in sdkconfig; the choice is not            
+    visible. Source: (unknown)                                                  
+   ──────────────────────────────────────────────────────────────────────────   
+ ────────────────────────────────────────────────────────────────────────────── 

@@ -1,0 +1,35 @@
+Command: cmake -G Ninja -B /home/zison/development/fdnreverb/build -DPYTHON_DEPS_CHECKED=1 -DPYTHON=/home/zison/.espressif/tools/python/v6.0/venv/bin/python -DESP_PLATFORM=1 -DCCACHE_ENABLE=False /home/zison/development/fdnreverb
+info: Default value for I2C_SUPPRESS_DEPRECATE_WARN in sdkconfig is y but it is n according to Kconfig.
+Using default value from sdkconfig (y).
+info: Default value for I2C_MASTER_ISR_HANDLER_IN_IRAM in sdkconfig is n but it is y according to Kconfig.
+Using default value from sdkconfig (n).
+info: Default value for SPIRAM in sdkconfig is y but it is n according to Kconfig.
+Using default value from sdkconfig (y).
+info: Default value for ESP_INT_WDT_TIMEOUT_MS in sdkconfig is 300 but it is 800 according to Kconfig.
+Using default value from sdkconfig (300).
+Configuration Report                                                            
+ ────────────────────────────────────────────────────────────────────────────── 
+   Parser Version: 1                                                            
+   Verbosity: default                                                           
+   Defaults policy: sdkconfig                                                   
+   Status: Finished with notifications                                          
+                                                                                
+  Default Value Mismatch                                                        
+   ──────────────────────────────────────────────────────────────────────────   
+    Using sdkconfig default values                                              
+    Config symbols with different default value between sdkconfig and           
+    Kconfig                                                                     
+    I2C_MASTER_ISR_HANDLER_IN_IRAM: Kconfig default value: y, sdkconfig         
+    default value: n                                                            
+    SPIRAM: Kconfig default value: n, sdkconfig default value: y                
+    ESP_INT_WDT_TIMEOUT_MS: Kconfig default value: 800, sdkconfig default       
+    value: 300                                                                  
+    I2C_SUPPRESS_DEPRECATE_WARN: Kconfig default value: n, sdkconfig            
+    default value: y                                                            
+   ──────────────────────────────────────────────────────────────────────────   
+  Disabled Symbols/Choices With User-Set Value                                  
+   ──────────────────────────────────────────────────────────────────────────   
+    * IDF_TARGET (defined at /home/zison/.espressif/v6.0/esp-idf/Kconfig:68)    
+    with user-set value esp32 from /tmp/kconfgen_tmpocd77i3d                    
+   ──────────────────────────────────────────────────────────────────────────   
+ ────────────────────────────────────────────────────────────────────────────── 

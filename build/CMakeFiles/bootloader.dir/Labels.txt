@@ -1,0 +1,13 @@
+# Target labels
+ bootloader
+# Source files and their labels
+/home/zison/development/fdnreverb/build/CMakeFiles/bootloader
+/home/zison/development/fdnreverb/build/CMakeFiles/bootloader.rule
+/home/zison/development/fdnreverb/build/CMakeFiles/bootloader-complete.rule
+/home/zison/development/fdnreverb/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule
+/home/zison/development/fdnreverb/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule
+/home/zison/development/fdnreverb/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule
+/home/zison/development/fdnreverb/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule
+/home/zison/development/fdnreverb/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule
+/home/zison/development/fdnreverb/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule
+/home/zison/development/fdnreverb/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule

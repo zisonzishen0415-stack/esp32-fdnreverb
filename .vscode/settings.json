@@ -1,0 +1,8 @@
+{
+    "idf.currentSetup": "/home/zison/.espressif/v6.0/esp-idf",
+    "idf.flashType": "UART",
+    "idf.port": "/dev/ttyUSB0",
+    "idf.customExtraVars": {
+        "IDF_TARGET": "esp32"
+    }
+}

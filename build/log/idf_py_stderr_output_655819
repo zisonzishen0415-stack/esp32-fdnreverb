@@ -1,0 +1,14 @@
+Command: cmake -G Ninja -B /home/zison/development/fdnreverb/build -DPYTHON_DEPS_CHECKED=1 -DPYTHON=/home/zison/.espressif/tools/python/v6.0/venv/bin/python -DESP_PLATFORM=1 -DCCACHE_ENABLE=False /home/zison/development/fdnreverb
+Configuration Report                                                            
+ ────────────────────────────────────────────────────────────────────────────── 
+   Parser Version: 1                                                            
+   Verbosity: default                                                           
+   Defaults policy: sdkconfig                                                   
+   Status: Finished with notifications                                          
+                                                                                
+  Disabled Symbols/Choices With User-Set Value                                  
+   ──────────────────────────────────────────────────────────────────────────   
+    * IDF_TARGET (defined at /home/zison/.espressif/v6.0/esp-idf/Kconfig:68)    
+    with user-set value esp32 from /tmp/kconfgen_tmpgc0idevy                    
+   ──────────────────────────────────────────────────────────────────────────   
+ ────────────────────────────────────────────────────────────────────────────── 

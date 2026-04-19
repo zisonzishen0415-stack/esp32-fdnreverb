@@ -1,9 +1,9 @@
 #include "presets.h"
 
 static const reverb_params_t preset = {
-    .delay_lengths = {4423, 5297, 6173, 7057, 7919, 8821, 9697, 11027},
-    .feedback = 0.96f,
-    .wet_dry = 0.50f
+    .delay_lengths = {1499, 1721, 1987, 2239, 2503, 2789, 3061, 3359},
+    .feedback = 0.85f,
+    .wet_dry = 0.35f
 };
 
 const reverb_params_t* presets_get(void) {
