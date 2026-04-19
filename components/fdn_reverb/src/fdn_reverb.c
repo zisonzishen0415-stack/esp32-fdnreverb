@@ -11,6 +11,27 @@ static int delay_len[FDN_LINES];
 static int write_pos_l[FDN_LINES];
 static int write_pos_r[FDN_LINES];
 
+// Biquad filter coefficients (pre-computed for 44100Hz sample rate)
+// High-pass 50Hz, Q=0.707
+#define HP_B0 0.9975f
+#define HP_B1 -1.995f
+#define HP_B2 0.9975f
+#define HP_A1 -1.99f
+#define HP_A2 0.99f
+
+// Low-pass 12kHz, Q=0.707
+#define LP_B0 0.333f
+#define LP_B1 0.667f
+#define LP_B2 0.333f
+#define LP_A1 0.157f
+#define LP_A2 0.175f
+
+// Filter states for each channel
+static float hp_x1_l, hp_x2_l, hp_y1_l, hp_y2_l;
+static float hp_x1_r, hp_x2_r, hp_y1_r, hp_y2_r;
+static float lp_x1_l, lp_x2_l, lp_y1_l, lp_y2_l;
+static float lp_x1_r, lp_x2_r, lp_y1_r, lp_y2_r;
+
 esp_err_t fdn_init(void) {
     const reverb_params_t *p = presets_get();
 
