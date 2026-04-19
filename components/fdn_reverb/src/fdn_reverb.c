@@ -72,14 +72,14 @@ void fdn_process_stereo(int16_t *in, int16_t *out, size_t n) {
             write_pos_r[j] = (write_pos_r[j] + 1) % delay_len[j];
         }
 
-        float l_fdn = l_sum * scale * 0.8f;
-        float r_fdn = r_sum * scale * 0.8f;
+        float l_fdn = l_sum * 0.5f;
+        float r_fdn = r_sum * 0.5f;
 
         float l_wet = l_fdn * wd;
         float r_wet = r_fdn * wd;
 
-        float l_out = l_in * (1.0f - wd) + l_wet;
-        float r_out = r_in * (1.0f - wd) + r_wet;
+        float l_out = l_in * (1.0f - wd * 0.5f) + l_wet;
+        float r_out = r_in * (1.0f - wd * 0.5f) + r_wet;
 
         if (l_out > 1.0f) l_out = 1.0f;
         if (l_out < -1.0f) l_out = -1.0f;

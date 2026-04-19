@@ -1,7 +1,7 @@
 {
     "version":            "1.3",
     "project_name":       "fdnreverb",
-    "project_version":    "5797efb-dirty",
+    "project_version":    "8a6a136-dirty",
     "project_path":       "/home/zison/development/fdnreverb",
     "idf_path":           "/home/zison/.espressif/v6.0/esp-idf",
     "build_dir":          "/home/zison/development/fdnreverb/build",
