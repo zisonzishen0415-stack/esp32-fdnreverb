@@ -19,18 +19,28 @@ static int write_pos_r[FDN_LINES];
 #define HP_A1 -1.99f
 #define HP_A2 0.99f
 
-// Low-pass 12kHz, Q=0.707
+// Low-pass 12kHz, Q=0.707 (input filter)
 #define LP_B0 0.333f
 #define LP_B1 0.667f
 #define LP_B2 0.333f
 #define LP_A1 0.157f
 #define LP_A2 0.175f
 
+// Low-pass 8kHz, Q=0.707 (wet output filter for sibilance reduction)
+#define LP8_B0 0.1772f
+#define LP8_B1 0.3545f
+#define LP8_B2 0.1772f
+#define LP8_A1 -0.5087f
+#define LP8_A2 0.2176f
+
 // Filter states for each channel
 static float hp_x1_l, hp_x2_l, hp_y1_l, hp_y2_l;
 static float hp_x1_r, hp_x2_r, hp_y1_r, hp_y2_r;
 static float lp_x1_l, lp_x2_l, lp_y1_l, lp_y2_l;
 static float lp_x1_r, lp_x2_r, lp_y1_r, lp_y2_r;
+// 8kHz LPF states for wet signal
+static float lp8_x1_l, lp8_x2_l, lp8_y1_l, lp8_y2_l;
+static float lp8_x1_r, lp8_x2_r, lp8_y1_r, lp8_y2_r;
 
 esp_err_t fdn_init(void) {
     const reverb_params_t *p = presets_get();
@@ -53,6 +63,8 @@ esp_err_t fdn_init(void) {
     hp_x1_r = hp_x2_r = hp_y1_r = hp_y2_r = 0.0f;
     lp_x1_l = lp_x2_l = lp_y1_l = lp_y2_l = 0.0f;
     lp_x1_r = lp_x2_r = lp_y1_r = lp_y2_r = 0.0f;
+    lp8_x1_l = lp8_x2_l = lp8_y1_l = lp8_y2_l = 0.0f;
+    lp8_x1_r = lp8_x2_r = lp8_y1_r = lp8_y2_r = 0.0f;
 
     return ESP_OK;
 }
@@ -128,6 +140,12 @@ void fdn_process_stereo(int16_t *in, int16_t *out, size_t n) {
 
         float l_wet = l_fdn * wd;
         float r_wet = r_fdn * wd;
+
+        // Apply 8kHz LPF to wet signal for sibilance reduction
+        l_wet = biquad_filter(l_wet, LP8_B0, LP8_B1, LP8_B2, LP8_A1, LP8_A2,
+                              &lp8_x1_l, &lp8_x2_l, &lp8_y1_l, &lp8_y2_l);
+        r_wet = biquad_filter(r_wet, LP8_B0, LP8_B1, LP8_B2, LP8_A1, LP8_A2,
+                              &lp8_x1_r, &lp8_x2_r, &lp8_y1_r, &lp8_y2_r);
 
         float l_out = l_in * (1.0f - wd * 0.5f) + l_wet;
         float r_out = r_in * (1.0f - wd * 0.5f) + r_wet;
