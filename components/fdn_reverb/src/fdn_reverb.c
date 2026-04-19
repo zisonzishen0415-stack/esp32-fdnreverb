@@ -48,6 +48,12 @@ esp_err_t fdn_init(void) {
         write_pos_r[i] = 0;
     }
 
+    // Initialize filter states to zero
+    hp_x1_l = hp_x2_l = hp_y1_l = hp_y2_l = 0.0f;
+    hp_x1_r = hp_x2_r = hp_y1_r = hp_y2_r = 0.0f;
+    lp_x1_l = lp_x2_l = lp_y1_l = lp_y2_l = 0.0f;
+    lp_x1_r = lp_x2_r = lp_y1_r = lp_y2_r = 0.0f;
+
     return ESP_OK;
 }
 
@@ -56,6 +62,18 @@ void fdn_deinit(void) {
         free(delay_buf_l[i]);
         free(delay_buf_r[i]);
     }
+}
+
+static float biquad_filter(float input, float b0, float b1, float b2,
+                           float a1, float a2,
+                           float *x1, float *x2, float *y1, float *y2) {
+    float output = b0 * input + b1 * (*x1) + b2 * (*x2)
+                   - a1 * (*y1) - a2 * (*y2);
+    *x2 = *x1;
+    *x1 = input;
+    *y2 = *y1;
+    *y1 = output;
+    return output;
 }
 
 void fdn_process_stereo(int16_t *in, int16_t *out, size_t n) {
