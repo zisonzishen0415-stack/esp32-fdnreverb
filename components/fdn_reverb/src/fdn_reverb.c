@@ -86,6 +86,18 @@ void fdn_process_stereo(int16_t *in, int16_t *out, size_t n) {
         float l_in = in[i] / 32768.0f;
         float r_in = in[i+1] / 32768.0f;
 
+        // Apply high-pass filter (50Hz cutoff)
+        l_in = biquad_filter(l_in, HP_B0, HP_B1, HP_B2, HP_A1, HP_A2,
+                             &hp_x1_l, &hp_x2_l, &hp_y1_l, &hp_y2_l);
+        r_in = biquad_filter(r_in, HP_B0, HP_B1, HP_B2, HP_A1, HP_A2,
+                             &hp_x1_r, &hp_x2_r, &hp_y1_r, &hp_y2_r);
+
+        // Apply low-pass filter (12kHz cutoff)
+        l_in = biquad_filter(l_in, LP_B0, LP_B1, LP_B2, LP_A1, LP_A2,
+                             &lp_x1_l, &lp_x2_l, &lp_y1_l, &lp_y2_l);
+        r_in = biquad_filter(r_in, LP_B0, LP_B1, LP_B2, LP_A1, LP_A2,
+                             &lp_x1_r, &lp_x2_r, &lp_y1_r, &lp_y2_r);
+
         float l_sum = 0.0f, r_sum = 0.0f;
 
         for (int j = 0; j < FDN_LINES; j++) {
