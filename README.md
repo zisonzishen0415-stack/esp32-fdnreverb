@@ -1,99 +1,87 @@
 # ESP32 FDN Reverb
 
-基于 ESP32 的 FDN（Feedback Delay Network）混响效果器实现。
+A Feedback Delay Network (FDN) reverb effect processor implementation on ESP32.
 
-## 项目简介
+## Overview
 
-本项目在 ESP32 LyraT 4.3 开发板上实现了高质量的 FDN 混响算法，用于实时音频处理。通过反馈延迟网络架构，产生自然、平滑的混响效果。
+This project implements a high-quality FDN reverb algorithm on ESP32 LyraT 4.3 development board for real-time audio processing. Using feedback delay network architecture, it produces natural and smooth reverberation effects.
 
-### 主要特性
+### Features
 
-- 8 条延迟线的 FDN 混响算法
-- 双二阶滤波器（高通 50Hz + 低通 12kHz）预处理
-- 8kHz 低通滤波消除齿音
-- 实时处理延迟约 5.8ms
-- CPU 占用约 60%
-- 主观音质评分平均 8.3 分
+- 8-delay-line FDN reverb algorithm
+- Biquad filters (50Hz HPF + 12kHz LPF) for input preprocessing
+- 8kHz LPF on wet output to reduce sibilance
+- Low latency real-time processing (~5.8ms)
 
-## 硬件要求
+## Hardware
 
-- ESP32 LyraT 4.3 开发板
-- ES8388 音频编解码芯片（板载）
-- 音频输入源（麦克风或播放器）
-- 音频输出设备（耳机或扬声器）
+- ESP32 LyraT 4.3 development board
+- ES8388 audio codec (onboard)
+- Audio input source (microphone or player)
+- Audio output device (headphones or speakers)
 
-## 软件架构
+## Project Structure
 
 ```
 ├── main/
-│   ├── main.c              # 主程序入口、I2S 配置
-│   └── es8388_registers.h  # ES8388 寄存器定义
+│   ├── main.c              # Main program, I2S configuration
+│   └── es8388_registers.h  # ES8388 register definitions
 ├── components/
-│   ├── fdn_reverb/         # FDN 混响算法实现
-│   └── presets/            # 参数预设配置
+│   ├── fdn_reverb/         # FDN algorithm implementation
+│   └── presets/            # Parameter presets
 └── docs/
-    └── thesis/             # 毕业论文文档
+    └── thesis/             # Thesis documentation
 ```
 
-## 编译与运行
+## Build and Run
 
-### 环境准备
+### Prerequisites
 
-1. 安装 ESP-IDF（建议 v5.0+）
-2. 配置环境变量
+1. Install ESP-IDF (v5.0+ recommended)
+2. Set up environment variables
 
-### 编译
+### Build
 
 ```bash
 idf.py build
 ```
 
-### 烧录
+### Flash
 
 ```bash
 idf.py flash
 ```
 
-### 监控
+### Monitor
 
 ```bash
 idf.py monitor
 ```
 
-## 算法参数
+## Algorithm Parameters
 
-| 参数 | 值 |
-|------|-----|
-| 延迟线数量 | 8 |
-| 延迟长度 | [1499, 1721, 1987, 2239, 2503, 2789, 3061, 3359] 样本 |
-| 反馈系数 | 0.85 |
-| 湿/干比 | 0.7 |
-| 采样率 | 44.1kHz |
-| 位深度 | 16-bit |
+| Parameter | Value |
+|-----------|-------|
+| Delay Lines | 8 |
+| Delay Lengths | [1499, 1721, 1987, 2239, 2503, 2789, 3061, 3359] samples |
+| Feedback Coefficient | 0.85 |
+| Wet/Dry Ratio | 0.7 |
+| Sample Rate | 44.1kHz |
+| Bit Depth | 16-bit |
 
-## 技术文档
+## Documentation
 
-详细的技术说明和毕业论文位于 `docs/thesis/` 目录：
+Technical documentation and thesis are in `docs/thesis/`:
 
-- `main.tex` - 论文 LaTeX 源码
-- `main.pdf` - 论文 PDF（36 页）
-- `references.bib` - 参考文献
+- `main.tex` - LaTeX source
+- `main.pdf` - Thesis PDF (36 pages)
+- `references.bib` - Bibliography
 
-论文涵盖：
-- FDN 混响算法理论基础
-- ESP32 硬件平台介绍
-- 嵌入式实现细节
-- 实验结果与音质分析
+## References
 
-## 参考资料
-
-- Jot, J.-M. & Chaigne, A. (1996). FDN 模型原论文
-- Schroeder, M. R. (1962). 数字混响经典模型
-- Moorer, J. A. (1979). 早期反射与后期混响分离
-
-## 作者
-
-大连大学 信息工程学院 电子信息工程专业
+- Jot, J.-M. & Chaigne, A. (1996). FDN model original paper
+- Schroeder, M. R. (1962). Classic digital reverb model
+- Moorer, J. A. (1979). Early reflection and late reverb separation
 
 ## License
 
