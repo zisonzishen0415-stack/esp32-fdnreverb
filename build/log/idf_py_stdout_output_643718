@@ -1,8 +1,0 @@
-Command: ninja all
-[1/4] cd /home/zison/development/fdnreverb/build && /home/zison/.espressif/tools/python/v6.0/venv/bin/python /home/zison/.espressif/v6.0/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/zison/development/fdnreverb/build/partition_table/partition-table.bin /home/zison/development/fdnreverb/build/fdnreverb.bin
-fdnreverb.bin binary size 0x36960 bytes. Smallest app partition is 0x100000 bytes. 0xc96a0 bytes (79%) free.
-[2/4] Performing build step for 'bootloader'
-[1/1] cd /home/zison/development/fdnreverb/build/bootloader && /home/zison/.espressif/tools/python/v6.0/venv/bin/python /home/zison/.espressif/v6.0/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /home/zison/development/fdnreverb/build/bootloader/bootloader.bin
-Bootloader binary size 0x5df0 bytes. 0x1210 bytes (16%) free.
-[3/4] No install step for 'bootloader'
-[4/4] Completed 'bootloader'

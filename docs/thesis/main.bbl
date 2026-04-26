@@ -1,0 +1,59 @@
+\begin{thebibliography}{10}
+
+\bibitem{bode1984}
+Harald Bode.
+\newblock History of electronic sound modification.
+\newblock {\em Journal of the Audio Engineering Society}, 32(10):730--739,
+  1984.
+
+\bibitem{jot1996}
+Jean-Marc Jot and Antoine Chaigne.
+\newblock Method and system for artificial spatialization of digital audio
+  signals.
+\newblock {\em Journal of the Acoustical Society of America}, 100(5):2901,
+  1996.
+
+\bibitem{kuhl1958}
+Walter Kuhl.
+\newblock The acoustical and technological properties of the reverberation
+  plate.
+\newblock {\em Acustica}, 49:8--14, 1958.
+
+\bibitem{moorer1979}
+James~A. Moorer.
+\newblock About this reverberation business.
+\newblock {\em Computer Music Journal}, 3(2):13--28, 1979.
+
+\bibitem{rocchesso1997}
+Davide Rocchesso and Julius~O. Smith.
+\newblock Circulant and elliptic feedback delay networks for artificial
+  reverberation.
+\newblock {\em IEEE Transactions on Speech and Audio Processing}, 5(1):63,
+  1997.
+
+\bibitem{schroeder1962}
+Manfred~R. Schroeder.
+\newblock Natural-sounding artificial reverberation.
+\newblock {\em Journal of the Audio Engineering Society}, 10(3):219--233, 1962.
+
+\bibitem{宗恒卿2023}
+宗恒卿.
+\newblock 基于esp32的语音传输系统的设计与研究.
+\newblock Master's thesis, 广东工业大学, 广州, 2023.
+
+\bibitem{沈平2021}
+沈平 and 邓小保.
+\newblock 几种常用的人工混响模型.
+\newblock {\em 电声技术}, 45(10):9--14, 2021.
+
+\bibitem{王新蕾2026}
+王新蕾, 孙威, 李松斌, and 等.
+\newblock 一种音频信号综合处理实验设计.
+\newblock {\em 实验科学与技术}, 24:1--8, 2026.
+
+\bibitem{陶明明2020}
+陶明明.
+\newblock 基于延迟网络和卷积法的人工混响方法.
+\newblock Master's thesis, 南京信息工程大学, 南京, 2020.
+
+\end{thebibliography}

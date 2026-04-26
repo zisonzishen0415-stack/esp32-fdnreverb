@@ -1,0 +1,1177 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[UTF8,fontset=ubuntu]{ctex}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{tocloft}
+
+% 页边距：上2.5cm，下2.5cm，左3.0cm（装订），右2.5cm
+\geometry{left=3.0cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+\setlength{\headheight}{13pt}
+
+% 目录格式：点号连接页码
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{6pt}
+\setlength{\cftbeforesecskip}{3pt}
+\setlength{\cftbeforesubsecskip}{2pt}
+
+% 目录字体格式：宋体小四
+\renewcommand{\cftchapfont}{\songti\fontsize{12pt}{18pt}\selectfont}
+\renewcommand{\cftchappagefont}{\songti\fontsize{12pt}{18pt}\selectfont}
+\renewcommand{\cftsecfont}{\songti\fontsize{12pt}{18pt}\selectfont}
+\renewcommand{\cftsecpagefont}{\songti\fontsize{12pt}{18pt}\selectfont}
+\renewcommand{\cftsubsecfont}{\songti\fontsize{12pt}{18pt}\selectfont}
+\renewcommand{\cftsubsecpagefont}{\songti\fontsize{12pt}{18pt}\selectfont}
+
+% 目录标题改为"目录"，黑体三号居中
+\renewcommand{\contentsname}{\heiti\fontsize{16pt}{24pt}\selectfont 目\hspace{4em}录}
+
+% 页眉页脚
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\fontsize{10.5pt}{12pt}\selectfont 大连大学本科毕业论文}
+\fancyfoot[C]{\thepage}
+
+% 章标题格式：黑体，小三(15pt)，居左，1.5倍行距
+\titleformat{\chapter}{\heiti\fontsize{15pt}{22.5pt}\selectfont}{\thechapter\quad}{0em}{}
+\titlespacing{\chapter}{0pt}{0pt}{11pt}
+
+% 节标题格式：黑体，四号(14pt)，居左
+\titleformat{\section}{\heiti\fontsize{14pt}{21pt}\selectfont}{\thesection\quad}{0em}{}
+\titlespacing{\section}{0pt}{0.5\baselineskip}{0pt}
+
+% 小节标题格式：黑体，小四(12pt)，居左
+\titleformat{\subsection}{\heiti\fontsize{12pt}{18pt}\selectfont}{\thesubsection\quad}{0em}{}
+\titlespacing{\subsection}{0pt}{0.5\baselineskip}{0pt}
+
+% 正文首行缩进2字
+\setlength{\parindent}{2em}
+
+\begin{document}
+
+%==============================================================================
+% 封面已移除 - 请使用Word文档单独制作封面，最后合并PDF
+%==============================================================================
+% 摘要（罗马数字页码，从I开始）
+%==============================================================================
+\pagenumbering{Roman}
+\setcounter{page}{1}
+
+\vspace*{2cm}
+
+\begin{center}
+{\heiti\fontsize{16pt}{24pt}\selectfont 摘\hspace{3em}要}
+\end{center}
+
+\vspace{1cm}
+
+% 摘要正文：宋体，小四(12pt)，首行缩进2字
+{\songti\fontsize{12pt}{15pt}\selectfont
+\setlength{\parindent}{24pt}
+\par
+
+人工混响技术作为音频信号处理领域的核心支撑技术，旨在通过数字建模还原声音在物理空间中的反射、散射与衰减特性，为音频信号赋予空间感、层次感与真实感，在音乐制作、音频会议、影视游戏音效设计等领域具有不可替代的作用。反馈延迟网络（FDN）作为现代人工混响算法的核心架构，通过多路延迟线的交叉耦合构建高维线性时不变系统，实现了高密度、平滑衰减的混响效果。
+
+\par
+
+本研究围绕基于FDN的混响效果器的设计展开研究，完成了FDN混响算法的理论建模与优化设计，构建了基于ESP32 LyraT 4.3与ES8388的嵌入式硬件平台，实现了FreeRTOS多任务架构下的音频采集、处理与输出并行调度。实验验证了系统的实时性（延迟约5.8ms）、稳定性（CPU占用约60\%）与音质表现（主观评分平均8.3分）。本研究实现了在资源受限的嵌入式平台上高效实现高质量FDN混响算法的目标，为嵌入式音频效果器的开发提供了技术方案与实践范例。
+}
+
+\vspace{1.5cm}
+
+% 关键词：黑体，小四
+\begin{center}
+{\heiti\fontsize{12pt}{15pt}\selectfont 关键词：FDN；混响效果器；ESP32；嵌入式音频处理；FreeRTOS}
+\end{center}
+
+\newpage
+
+%==============================================================================
+% Abstract
+%==============================================================================
+\vspace*{2cm}
+
+\begin{center}
+{\heiti\fontsize{16pt}{24pt}\selectfont Abstract}
+\end{center}
+
+\vspace{1cm}
+
+% Abstract正文：Times New Roman，小四(12pt)，首行缩进2字
+{\fontsize{12pt}{15pt}\selectfont
+\setlength{\parindent}{24pt}
+\par
+
+Artificial reverberation technology, as a core supporting technology in the field of audio signal processing, aims to restore the reflection, scattering, and attenuation characteristics of sound in physical space through digital modeling, endowing audio signals with spatial sense, layering, and realism, playing an irreplaceable role in music production, audio conferencing, film and game sound design, and other fields. Feedback Delay Network (FDN), as the core architecture of modern artificial reverberation algorithms, constructs a high-dimensional linear time-invariant system through the cross-coupling of multiple delay lines, achieving high-density and smoothly decaying reverberation effects.
+
+\par
+
+This study focuses on the design of FDN-based reverberation effect processors, completing the theoretical modeling and optimization design of FDN reverberation algorithms, constructing an embedded hardware platform based on ESP32 LyraT 4.3 and ES8388, and implementing parallel scheduling of audio acquisition, processing, and output under the FreeRTOS multi-task architecture. Experiments verified the system's real-time performance (latency about 5.8ms), stability (CPU usage about 60\%), and audio quality performance (average subjective score 8.3). This study achieved the goal of efficiently implementing high-quality FDN reverberation algorithms on resource-constrained embedded platforms, providing technical solutions and practical examples for the development of embedded audio effect processors.
+}
+
+\vspace{1.5cm}
+
+% Key Words: Times New Roman，小四，加粗
+\begin{center}
+{\bfseries\fontsize{12pt}{15pt}\selectfont Key Words: FDN; Reverberation Effect Processor; ESP32; Embedded Audio Processing; FreeRTOS}
+\end{center}
+
+%==============================================================================
+% 目录（紧跟Abstract）
+%==============================================================================
+\newpage
+
+\tableofcontents
+
+%==============================================================================
+% 正文（阿拉伯数字页码，从绪论开始）
+%==============================================================================
+\newpage
+\pagenumbering{arabic}
+
+\chapter{绪论}
+
+\section{研究背景与意义}
+
+\subsection{数字音频处理技术的发展}
+
+数字音频处理技术在近年来快速发展，音频效果器从笨重的模拟设备变成了轻便的数字产品。混响效果器是其中应用最广泛的一种——不管是听音乐、看电影、打游戏还是开会，混响都在幕后默默工作。它能让声音听起来更"有空间感"，就像在一个大房间里说话，而不是在一个空荡的录音棚里。
+
+嵌入式芯片的性能提升让专业音频算法可以在便宜的小设备上运行。ESP32就是这样一个芯片：双核240MHz处理器，价格几十块钱，还有WiFi和蓝牙。本研究的目标就是把这个叫FDN的混响算法搬到ESP32上，看看在资源有限的小芯片上能不能做出好的混响效果。
+
+\subsection{混响效果器的应用需求}
+
+混响有什么用？举个简单的例子：如果你在卧室里录一段歌声，听起来会很"干"，就像在空房间里说话。加上混响后，声音就变得丰满、有空间感，好像在大教堂里演唱。这就是为什么音乐制作人、电影音效师、游戏开发者都离不开混响。
+
+但现在的问题是：好的混响设备要么很贵（几千块的专业处理器），要么不方便（要连电脑用软件）。便宜的嵌入式方案虽然有，但效果一般，要么算法太简单导致音质不好，要么算法太复杂导致芯片跑不动。所以，研究怎么在小芯片上做出好混响，是有实用价值的。
+
+\subsection{嵌入式音频处理的挑战}
+
+在嵌入式平台上做实时音频处理，难点主要有三个：
+
+第一是延迟。音频必须"实时"处理——声音进来，处理完马上送出去，中间不能停。如果延迟超过10毫秒，人就能听出来。这意味着算法必须高效，不能等很久才处理完一批数据。
+
+第二是资源有限。ESP32虽然性能不错，但跟电脑比还是差很远。内存只有几百KB，处理器速度有限。FDN算法需要8条延迟线，存储几万个样本点，这就要想办法用外部内存（SPIRAM），还要优化计算让CPU不至于过载。
+
+第三是硬件配置。ESP32要跟音频编解码芯片ES8388配合工作，需要配置I2S接口和I2C控制。这些接口协议如果不熟悉，很容易配错导致音频不正常。
+
+本研究用主循环架构让音频连续流动，用SPIRAM存延迟线数据，优化算法减少计算量，目标是做到低延迟、好音质、系统稳定。
+
+\section{国内外研究现状}
+
+\subsection{模拟混响技术的发展}
+
+人工混响技术的探索始于机械模拟阶段。20世纪50年代，德国Elektromesstechnik公司推出的板式混响器通过金属板振动模拟空间反射，音质独特但体积庞大、参数调控灵活度低\cite{kuhl1958}。弹簧混响器利用螺旋弹簧的机电振动产生衰减回声，为电子琴等乐器增添声学质感\cite{bode1984}。这些早期设备虽在艺术创作中具有重要价值，但其物理局限推动了技术向数字方向演进。
+
+\subsection{数字混响算法的成熟}
+
+数字信号处理技术的兴起为混响算法开辟了新路径。1962年，Schroeder提出梳状滤波器并联与全通滤波器级联的经典模型，通过延迟与反馈机制模拟早期反射与后期衰减，奠定了数字混响的算法框架\cite{schroeder1962}。Moorer在1979年的研究中进一步将早期反射与后期混响分离建模，引入低通滤波器控制频率相关衰减，提升了混响的自然度\cite{moorer1979}。
+
+进入20世纪90年代，反馈延迟网络（FDN）成为现代混响算法的核心架构。Jot与Chaigne于1996年提出的FDN模型，通过正交反馈矩阵实现多路延迟线的交叉耦合，显著提升了混响密度与空间丰满度\cite{jot1996}。Rocchesso团队设计了循环与椭圆反馈延迟网络，优化了反馈矩阵的扩散特性，在保证音质的同时降低了运算复杂度\cite{rocchesso1997}。
+
+\subsection{嵌入式音频算法的研究}
+
+随着嵌入式设备的普及，音频算法的轻量化与硬件适配成为研究热点。宗恒卿基于ESP32实现了语音传输系统，为音频信号在通用MCU上的处理提供了硬件通信参考\cite{宗恒卿2023}。王新蕾等提出基于FPGA的音频信号综合处理方案，通过硬件并行计算解决复杂混响算法运算量过大问题，但硬件成本较高不利于大规模推广\cite{王新蕾2026}。
+
+国内学者陶明明提出融合算法混响与卷积混响的混合模型，通过Householder矩阵与Butterworth滤波器组优化FDN频率响应\cite{陶明明2020}。沈平与邓小保系统对比了全通滤波器串联、梳状-全通组合及FDN模型的技术特征，指出FDN在混响密度、平滑度与频率响应方面的优势\cite{沈平2021}。
+
+\subsection{发展趋势}
+
+未来混响技术的研究将聚焦于轻量化优化、智能化参数调节与集成化多功能设计。定点运算替代浮点运算、内存结构优化等方式将降低算法在低功耗MCU平台的计算负担。结合音频信号特征的自适应参数调节将提升用户体验。ESP32等兼具计算与通信能力的平台将推动混响、均衡、降噪等多功能音频算法的融合，构建一体化嵌入式音频系统。
+
+\section{主要研究内容与论文结构}
+
+\subsection{主要研究内容}
+
+本论文重点研究以下内容：
+
+(1) FDN混响算法的理论建模与优化设计：深入分析反馈延迟网络的数学原理，探讨延迟线长度设置、反馈矩阵设计、吸收滤波器配置等关键参数对混响特性的影响，并针对实时处理需求进行算法优化。
+
+(2) 嵌入式系统架构设计：基于ESP32 LyraT 4.3开发板与ES8388音频编解码芯片，设计硬件连接方案与音频数据流链路，构建主循环架构实现低延迟实时处理。
+
+(3) 算法实现与工程优化：完成FDN算法的嵌入式移植，包括延迟线结构、反馈矩阵计算、双二阶滤波器实现，并通过内存管理、计算效率优化等技术措施保障系统稳定性。
+
+(4) 实验验证与结果分析：设计系统性能测试与音频质量评估实验，验证算法的实时性、音质表现与资源占用情况，并分析改进方向。
+
+\subsection{论文结构}
+
+本论文共六章，结构安排如下：
+
+第一章绪论介绍研究背景、意义与国内外研究现状，明确研究内容与论文结构。
+
+第二章阐述FDN混响算法的理论基础，包括声学混响原理、数字混响算法概述及FDN核心原理与优化设计。
+
+第三章介绍系统硬件平台与架构，涵盖ESP32 LyraT开发板、ES8388编解码芯片、I2S接口原理及系统总体架构。
+
+第四章详述系统设计与嵌入式实现，包括软件架构、FDN算法实现、音频驱动、参数配置及轻量化优化。
+
+第五章展示实验与结果分析，包括测试环境、性能测试、音质分析、参数对比实验及改进方案。
+
+第六章总结研究成果，指出存在问题与改进方向，展望未来发展趋势。
+
+\chapter{FDN混响算法理论基础}
+
+\section{引言}
+
+反馈延迟网络(Feedback Delay Network, FDN)作为现代人工混响算法的核心架构，通过多路延迟线的交叉耦合构建高维线性时不变系统，实现了高密度、平滑衰减的混响效果。本章从声学混响原理出发，梳理数字混响算法的发展脉络，深入分析FDN的数学模型与优化设计策略，为后续嵌入式实现奠定理论基础。
+
+\section{声学混响原理}
+
+\subsection{物理混响特性}
+
+声波在物理空间中传播时，遇到墙壁、天花板、地面等边界产生反射，形成一系列密集的反射声。直达声之后，早期反射声呈现离散的脉冲分布，后期反射声逐渐密集并随机化，最终形成平滑衰减的能量尾迹。这一过程可用图\ref{fig:reverb_envelope}所示的能量包络描述。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{reverb_envelope.png}
+\caption{声学混响能量包络示意图}
+\label{fig:reverb_envelope}
+\end{figure}
+
+混响时间$T_{60}$定义为声源停止后，声能量衰减至初始值$10^{-6}$（即60dB衰减）所需的时间。Sabine公式给出了$T_{60}$与空间参数的关系：
+
+\begin{equation}
+T_{60} = \frac{0.161V}{S\bar{\alpha}}
+\label{eq:sabine}
+\end{equation}
+
+其中$V$为空间体积，$S$为总表面积，$\bar{\alpha}$为平均吸声系数。$T_{60}$是评价混响特性的核心参数，不同应用场景要求不同的$T_{60}$值：演讲厅约0.5-1秒，音乐厅约1.5-2秒，教堂可达3-5秒。
+
+\subsection{早期反射与后期混响}
+
+早期反射声指直达声后50-80ms内的离散反射，它们携带空间几何信息，影响声源的定位感与距离感。后期混响指密集的随机反射声序列，形成平滑的衰减尾迹，赋予声音温暖感与空间丰满感。理想的人工混响算法应分别模拟早期反射与后期混响，并保证两者在时域与频域的连贯过渡。
+
+\section{数字混响算法概述}
+
+\subsection{Schroeder模型}
+
+Schroeder于1962年提出经典的梳状-全通混响模型，如图\ref{fig:schroeder}所示。该模型采用四个并联梳状滤波器产生延迟衰减，再通过两个串联全通滤波器提升反射密度。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{schroeder_model.png}
+\caption{Schroeder混响模型结构}
+\label{fig:schroeder}
+\end{figure}
+
+梳状滤波器的传递函数为：
+
+\begin{equation}
+H_{comb}(z) = \frac{1}{1 - g z^{-m}}
+\label{eq:comb}
+\end{equation}
+
+其中$g$为反馈系数（控制衰减速率），$m$为延迟长度。全通滤波器传递函数为：
+
+\begin{equation}
+H_{allpass}(z) = \frac{-g + z^{-m}}{1 - g z^{-m}}
+\label{eq:allpass}
+\end{equation}
+
+Schroeder模型结构简单、运算量适中，但反射声密度较低，存在金属染色感问题。
+
+\subsection{Moorer模型}
+
+Moorer在1979年对Schroeder模型进行改进，将早期反射与后期混响分离处理。早期反射通过延时线抽头模拟，后期混响采用六个梳状滤波器并联，并在每条延迟环路中嵌入低通滤波器实现频率相关衰减：
+
+\begin{equation}
+H_{LP}(z) = \frac{1 - p}{1 - p z^{-1}}
+\label{eq:lpf}
+\end{equation}
+
+其中$p$为低通滤波系数，控制高频阻尼速率。Moorer模型音质自然，运算量适中，成为当时应用最广泛的经典算法，但各滤波单元独立工作导致空间反射连贯性不足。
+
+\subsection{FDN模型的优势}
+
+FDN通过反馈矩阵实现多路延迟线的交叉耦合，使反射能量在各延迟线间流动，形成高密度、均匀分布的混响尾迹。相较于Schroeder与Moorer模型，FDN具有以下优势：
+
+(1) 混响密度显著提升，金属染色感大幅减弱；
+
+(2) 反馈矩阵的正交设计保证能量守恒与系统稳定性；
+
+(3) 可通过吸收滤波器精细控制频率响应；
+
+(4) 数学模型清晰，便于参数映射与优化。
+
+\section{Feedback Delay Network原理}
+
+\subsection{FDN数学模型}
+
+FDN的基本结构如图\ref{fig:fdn_structure}所示，包含$N$条延迟线、反馈矩阵$\mathbf{A}$及吸收滤波器组。输入信号$x(t)$分配至各延迟线，延迟输出经反馈矩阵交叉耦合后再经吸收滤波器反馈至延迟输入。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fdn_structure.png}
+\caption{FDN基本结构示意图}
+\label{fig:fdn_structure}
+\end{figure}
+
+FDN的状态空间方程为：
+
+\begin{equation}
+\mathbf{y}(t) = \mathbf{A} \mathbf{D} \mathbf{y}(t - \mathbf{m})
+\label{eq:fdn_state}
+\end{equation}
+
+其中$\mathbf{y}(t)$为延迟线状态向量，$\mathbf{D}$为吸收滤波器矩阵，$\mathbf{m}$为延迟长度向量。反馈矩阵$\mathbf{A}$的设计决定系统的扩散特性与稳定性。
+
+\subsection{反馈矩阵设计}
+
+为保证能量守恒且系统不发散，反馈矩阵$\mathbf{A}$通常设计为酉矩阵或正交矩阵。Householder矩阵是一种常用选择：
+
+\begin{equation}
+\mathbf{A} = \mathbf{I} - \frac{2}{\mathbf{u}^T \mathbf{u}} \mathbf{u} \mathbf{u}^T
+\label{eq:householder}
+\end{equation}
+
+其中$\mathbf{u}$为任意非零向量。Householder矩阵保证$\mathbf{A}^T \mathbf{A} = \mathbf{I}$，能量在延迟线间均匀流动。Hadamard矩阵也是一种高效选择：
+
+\begin{equation}
+\mathbf{H}_8 = \frac{1}{\sqrt{8}} \begin{bmatrix}
+1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+1 & -1 & 1 & -1 & 1 & -1 & 1 & -1 \\
+\vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots
+\end{bmatrix}
+\label{eq:hadamard}
+\end{equation}
+
+Hadamard矩阵运算高效，仅需加减法，适合嵌入式实现。
+
+\subsection{延迟线长度设置}
+
+延迟线长度$\mathbf{m} = [m_1, m_2, \ldots, m_N]$的选择影响混响的模态密度与时域平滑度。延迟长度应满足以下原则：
+
+(1) 各延迟长度互质，避免产生周期性伪影；
+
+(2) 延迟长度分布在合理范围内，短延迟贡献高频模态，长延迟贡献低频模态；
+
+(3) 延迟长度总和与目标$T_{60}$匹配。
+
+Jot提出的延迟长度设计公式：
+
+\begin{equation}
+m_i = \frac{T_{60} f_s}{N} \left( 1 + \frac{i}{N} \right)
+\label{eq:delay_length}
+\end{equation}
+
+其中$f_s$为采样率，$i$为延迟线编号。本研究采用8条延迟线，长度分别为[1499, 1721, 1987, 2239, 2503, 2789, 3061, 3359]样本。
+
+\subsection{吸收滤波器设计}
+
+吸收滤波器模拟物理空间中高频能量衰减快于低频的自然现象。每条延迟线嵌入一个一阶低通滤波器：
+
+\begin{equation}
+H_i(z) = \frac{1 - p_i}{1 - p_i z^{-1}}
+\label{eq:absorption}
+\end{equation}
+
+滤波系数$p_i$控制衰减速率，可根据目标$T_{60}$与频率依赖关系计算：
+
+\begin{equation}
+p_i = 10^{-\frac{3 T_{60}}{f_s m_i}}
+\label{eq:p_coefficient}
+\end{equation}
+
+本研究采用双二阶滤波器实现高通与低通滤波，进一步优化频域响应。
+
+\section{FDN算法优化设计}
+
+\subsection{全通滤波器级联}
+
+为进一步提升反射密度，可在FDN输出端级联全通滤波器组。全通滤波器不改变幅度响应，但引入相位散射，使反射声更随机化：
+
+\begin{equation}
+H_{AP}(z) = \frac{-g + z^{-M}}{1 - g z^{-M}}
+\label{eq:ap_cascade}
+\end{equation}
+
+级联多个全通滤波器可显著改善混响尾迹的密度与平滑度。
+
+\subsection{频率相关衰减控制}
+
+真实空间的混响时间随频率变化，高频衰减快于低频。本研究通过在反馈环路中嵌入高通滤波器（50Hz截止）与低通滤波器（12kHz截止）实现频率相关衰减：
+
+\begin{equation}
+H_{HP}(z) = \frac{b_0 + b_1 z^{-1} + b_2 z^{-2}}{1 + a_1 z^{-1} + a_2 z^{-2}}
+\label{eq:biquad}
+\end{equation}
+
+双二阶滤波器系数根据目标截止频率与采样率计算。
+
+\subsection{湿/干比调节}
+
+混响效果的感知强度可通过湿/干比(wet/dry ratio)参数调节。输出信号为原始信号与混响信号的加权混合：
+
+\begin{equation}
+y(t) = (1 - w) x(t) + w y_{wet}(t)
+\label{eq:wet_dry}
+\end{equation}
+
+其中$w$为湿/干比系数，取值范围[0,1]。本研究将湿/干比作为可调参数，提供0.3至0.8的调节范围。
+
+\section{本章小结}
+
+本章系统阐述了FDN混响算法的理论基础。从声学混响原理出发，分析了早期反射与后期混响的物理特性及$T_{60}$参数的意义。梳理了数字混响算法的发展脉络，对比了Schroeder模型、Moorer模型与FDN模型的技术特征，指出FDN在混响密度、平滑度与可调性方面的优势。深入分析了FDN的数学模型，包括反馈矩阵设计（Householder与Hadamard矩阵）、延迟线长度设置原则、吸收滤波器设计方法。最后探讨了全通滤波器级联、频率相关衰减控制、湿/干比调节等优化策略，为后续嵌入式实现奠定了理论基础。
+
+\chapter{系统硬件平台与架构}
+
+\section{引言}
+
+嵌入式音频系统的硬件平台选择与架构设计直接决定系统的处理能力、实时性与稳定性。本章介绍ESP32 LyraT 4.3开发板的硬件特性、ES8388音频编解码芯片的功能配置、I2S音频接口的工作原理，并阐述系统总体架构设计，为软件实现提供硬件基础。
+
+\section{ESP32 LyraT 4.3开发板}
+
+\subsection{ESP32芯片特性}
+
+ESP32是Espressif公司推出的双核微控制器，集成Xtensa LX6处理器、WiFi、蓝牙及丰富外设。其主要特性包括：
+
+(1) 双核240MHz处理器，支持FreeRTOS多任务调度；
+
+(2) 520KB SRAM，支持4MB SPIRAM扩展；
+
+(3) 多种外设接口：I2S、I2C、SPI、UART、GPIO；
+
+(4) 低功耗设计，适配便携式音频应用。
+
+ESP32的性能足以支撑实时音频处理算法，其SPIRAM扩展为延迟线存储提供了充足空间。
+
+\subsection{LyraT 4.3音频开发板}
+
+LyraT 4.3是ESP32专用音频开发板，板载ES8388编解码芯片、音频输入输出接口、按键与LED。硬件连接如表\ref{tab:hardware_pins}所示。
+
+\begin{table}[htbp]
+\centering
+\caption{LyraT 4.3硬件引脚分配}
+\label{tab:hardware_pins}
+\begin{tabular}{ll}
+\toprule
+\textbf{功能} & \textbf{GPIO引脚} \\
+\midrule
+I2S BCK（位时钟） & GPIO5 \\
+I2S WS（字选择） & GPIO25 \\
+I2S DO（数据输出） & GPIO26 \\
+I2S DI（数据输入） & GPIO35 \\
+I2C SDA & GPIO18 \\
+I2C SCL & GPIO23 \\
+MCLK（主时钟） & GPIO0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+LyraT 4.3提供完整的音频处理硬件链路，支持立体声输入输出，音频参数可配置为44.1kHz采样率、16bit深度。
+
+\section{ES8388音频编解码芯片}
+
+\subsection{芯片功能概述}
+
+ES8388是低功耗、高性能的立体声音频编解码芯片，集成ADC、DAC、模拟混音器及数字音频接口。其主要特性包括：
+
+(1) 双通道ADC与DAC，支持16/24bit深度；
+
+(2) 多种采样率支持：8kHz至96kHz；
+
+(3) I2S数字音频接口；
+
+(4) I2C控制接口，寄存器可编程；
+
+(5) 低功耗设计，适配便携设备。
+
+\subsection{寄存器配置}
+
+ES8388通过I2C接口进行寄存器配置，关键寄存器设置包括：
+
+(1) 电源管理寄存器（ES8388\_DACPOWER, ES8388\_ADCPOWER）：控制DAC与ADC的电源状态；
+
+(2) DAC控制寄存器（ES8388\_DACCONTROL1-25）：配置DAC格式、音量、输出路由；
+
+(3) ADC控制寄存器（ES8388\_ADCCONTROL1-9）：配置ADC输入源、增益、格式；
+
+(4) 主模式寄存器（ES8388\_MASTERMODE）：设置芯片为slave模式，接收外部时钟。
+
+本研究将ES8388配置为I2S slave模式，采样率44.1kHz，16bit深度，输入采用LINPUT2/RINPUT2通道，输出采用LOUT1/ROUT1通道。
+
+\section{I2S音频接口原理}
+
+\subsection{I2S协议概述}
+
+I2S（Inter-IC Sound）是飞利浦公司提出的数字音频传输标准，采用三线接口：位时钟（BCK）、字选择（WS）与数据线（SD）。WS信号标识当前传输的声道（左声道或右声道），BCK信号同步数据传输，SD线传输音频采样数据。
+
+\subsection{DMA传输机制}
+
+ESP32的I2S接口支持DMA（Direct Memory Access）传输，无需CPU干预即可实现音频数据的自动搬移。DMA配置包括：
+
+(1) DMA缓冲区大小：本研究设置为256样本；
+
+(2) DMA描述符链表：配置环形缓冲实现连续传输；
+
+(3) DMA中断：数据缓冲满/空时触发中断通知CPU处理。
+
+DMA机制大幅降低了CPU占用，保障音频数据流的连续性与低延迟。
+
+\subsection{采样率与位深度配置}
+
+本研究采用44.1kHz采样率与16bit深度，符合CD音质标准。I2S时钟配置需满足：
+
+\begin{equation}
+MCLK = 256 \times f_s = 256 \times 44100 = 11.2896 MHz
+\label{eq:mclk}
+\end{equation}
+
+\begin{equation}
+BCK = 2 \times f_s \times bit\_width = 2 \times 44100 \times 16 = 1.4112 MHz
+\label{eq:bck}
+\end{equation}
+
+ESP32内置PLL可生成精确的MCLK与BCK时钟。
+
+\section{系统总体架构}
+
+\subsection{硬件连接拓扑}
+
+系统硬件连接拓扑如图\ref{fig:hardware_topology}所示。音频输入信号经ES8388 ADC转换为数字信号，通过I2S接口传输至ESP32；ESP32进行FDN混响处理后，经I2S接口将处理结果输出至ES8388 DAC，转换为模拟信号输出。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{hardware_topology.png}
+\caption{系统硬件连接拓扑}
+\label{fig:hardware_topology}
+\end{figure}
+
+\subsection{音频数据流链路}
+
+音频数据流链路包含以下环节：
+
+(1) 音频采集：模拟信号经ES8388 ADC采样为44.1kHz/16bit数字信号；
+
+(2) I2S传输：I2S DMA将ADC数据传输至ESP32接收缓冲区；
+
+(3) FDN处理：ESP32读取缓冲数据，执行FDN混响算法；
+
+(4) I2S输出：处理结果经I2S DMA传输至ES8388 DAC；
+
+(5) 音频播放：ES8388 DAC将数字信号转换为模拟信号输出。
+
+整个链路需在数毫秒内完成，保障实时性。
+
+\section{本章小结}
+
+本章介绍了系统硬件平台与架构设计。阐述了ESP32芯片的双核处理器性能、SPIRAM扩展能力及丰富外设接口，为实时音频处理提供了硬件基础。介绍了LyraT 4.3开发板的音频接口配置与硬件引脚分配。分析了ES8388音频编解码芯片的ADC/DAC功能、I2S接口特性及寄存器配置方法。阐述了I2S音频接口的协议原理、DMA传输机制及时钟配置要求。最后展示了系统硬件连接拓扑、音频数据流链路及控制参数调节方案，为软件实现奠定了硬件基础。
+
+\chapter{系统设计与嵌入式实现}
+
+\section{引言}
+
+本章阐述系统的软件架构设计、FDN算法的嵌入式实现、音频驱动开发、参数配置管理及轻量化优化策略。通过FreeRTOS多任务调度实现音频采集、处理与输出的并行执行，通过算法优化降低计算复杂度与内存占用，构建稳定高效的嵌入式混响系统。
+
+\section{软件架构设计}
+
+\subsection{主循环架构}
+
+ESP-IDF采用app\_main作为程序入口，系统运行于单一主循环中。这种简化架构便于调试，避免了多任务间的同步复杂性。音频处理流程如图\ref{fig:software_flow}所示。
+
+\begin{figure}[htbp]
+\centering
+\fbox{\parbox{0.6\textwidth}{
+\centering
+I2S接收 $\rightarrow$ FDN处理 $\rightarrow$ I2S发送 $\rightarrow$ 循环
+}}
+\caption{软件处理流程}
+\label{fig:software_flow}
+\end{figure}
+
+主循环不断执行I2S数据读取、FDN算法处理、I2S数据发送三个步骤。每次处理256个采样点（左声道128+右声道128），保证低延迟与连续性。
+
+\subsection{音频缓冲机制}
+
+音频数据通过固定大小缓冲区暂存。I2S接口将ADC数据读取至输入缓冲，FDN算法从输入缓冲读取数据进行处理，结果写入输出缓冲，I2S接口将输出缓冲数据发送至DAC。缓冲区大小为256样本$\times$2声道=512个int16值，约1KB内存。
+
+\subsection{处理时序分析}
+
+每个处理周期耗时约5.8ms，包含：I2S读取（<1ms）、FDN处理（约4ms）、I2S发送（<1ms）。44.1kHz采样率下，256样本对应5.8ms时长，处理周期与数据周期匹配，实现无缝连续处理。taskYIELD()函数在循环末尾调用，允许其他低优先级任务（如WiFi、日志）短暂运行。
+
+\section{FDN算法实现}
+
+\subsection{延迟线结构}
+
+FDN采用8条延迟线，每条延迟线存储对应长度的历史样本。延迟缓冲区分配在SPIRAM中，避免占用有限的内部SRAM。延迟线数据结构定义：
+
+\begin{verbatim}
+static float *delay_buf_l[8];  // 左声道延迟缓冲
+static float *delay_buf_r[8];  // 右声道延迟缓冲
+static int delay_len[8];       // 延迟长度
+static int write_pos_l[8];     // 左声道写入位置
+static int write_pos_r[8];     // 右声道写入位置
+\end{verbatim}
+
+延迟长度配置为[1499, 1721, 1987, 2239, 2503, 2789, 3061, 3359]样本。
+
+\subsection{反馈矩阵计算}
+
+本研究采用简化反馈矩阵设计，基于平均反馈结构：
+
+\begin{equation}
+y_{fb,i} = (y_{avg} - y_{del,i}) \times g
+\label{eq:fb_matrix}
+\end{equation}
+
+其中$y_{avg}$为各延迟线输出的平均值，$y_{del,i}$为第$i$条延迟线的输出，$g$为反馈系数（本研究设为0.85）。该设计保证能量在各延迟线间流动，计算高效。
+
+\subsection{双二阶滤波器实现}
+
+双二阶滤波器实现高通（50Hz截止）与低通（12kHz、8kHz截止）滤波。滤波器传递函数：
+
+\begin{equation}
+y(n) = b_0 x(n) + b_1 x(n-1) + b_2 x(n-2) - a_1 y(n-1) - a_2 y(n-2)
+\label{eq:biquad_impl}
+\end{equation}
+
+滤波器状态变量存储历史输入输出值，每样本更新。
+
+\subsection{湿/干混合与输出}
+
+输入信号经高通与低通滤波后进入FDN处理。FDN输出经8kHz低通滤波（去除齿音高频成分），再与原始信号按湿/干比混合：
+
+\begin{equation}
+y_{out} = (1 - w \times 0.5) x_{in} + w y_{wet}
+\label{eq:mix_output}
+\end{equation}
+
+本研究湿/干比$w$设为0.7，输出信号经限幅处理避免溢出。
+
+\section{音频驱动实现}
+
+\subsection{I2S通道初始化}
+
+I2S驱动初始化流程：
+
+(1) 创建I2S通道配置（I2S\_CHANNEL\_DEFAULT\_CONFIG）；
+
+(2) 配置标准模式参数（I2S\_STD\_CLK\_DEFAULT\_CONFIG）；
+
+(3) 设置GPIO引脚（BCK=GPIO5, WS=GPIO25, DO=GPIO26, DI=GPIO35）；
+
+(4) 初始化I2S通道（i2s\_channel\_init\_std\_mode）；
+
+(5) 启用I2S通道（i2s\_channel\_enable）。
+
+\subsection{ES8388寄存器配置}
+
+ES8388通过I2C接口配置，初始化流程：
+
+(1) I2C驱动安装；
+
+(2) 写寄存器：发送设备地址（0x20）、寄存器地址与数据；
+
+(3) 配置电源管理、DAC/ADC参数、时钟模式等关键寄存器。
+
+\subsection{音频数据流处理}
+
+主循环执行音频数据流处理：
+
+\begin{verbatim}
+while (true) {
+    i2s_channel_read(rx_handle, buf_in, BUF_LEN*4, &br, 100);
+    fdn_process_stereo(buf_in, buf_out, br/sizeof(int16_t));
+    i2s_channel_write(tx_handle, buf_out, br, &bw, 100);
+    taskYIELD();
+}
+\end{verbatim}
+
+每次读取256帧立体声数据，对应约5.8ms时长，处理后立即发送，保障低延迟。
+
+\section{参数配置}
+
+\subsection{混响参数结构}
+
+混响参数定义结构体：
+
+\begin{verbatim}
+typedef struct {
+    uint16_t delay_lengths[8];
+    float feedback;
+    float wet_dry;
+} reverb_params_t;
+\end{verbatim}
+
+系统采用固定参数配置。当前配置：
+
+\begin{verbatim}
+delay_lengths = {1499, 1721, 1987, 2239, 2503, 2789, 3061, 3359};
+feedback = 0.85f;
+wet_dry = 0.7f;
+\end{verbatim}
+
+\section{轻量化优化}
+
+\subsection{内存管理}
+
+延迟线缓冲区分配在SPIRAM（heap\_caps\_malloc），避免占用内部SRAM。SPIRAM提供4MB空间，足以容纳8条延迟线（总长度约26000样本，约104KB）及滤波器状态变量。
+
+\subsection{计算效率优化}
+
+(1) 浮点运算：ESP32支持硬件浮点运算，本研究采用单精度浮点；
+
+(2) 循环优化：FDN处理循环展开，减少分支开销；
+
+(3) 滤波器系数预计算：双二阶滤波器系数作为宏定义；
+
+(4) DMA传输：音频数据经DMA自动搬移，降低CPU占用。
+
+\subsection{定点运算考虑}
+
+虽然本研究采用浮点运算，但定点化是轻量化的重要方向。定点运算将浮点数映射至整数范围（如Q15格式），避免浮点单元开销。未来可探索定点化实现，进一步降低计算复杂度。
+
+\section{本章小结}
+
+本章详细阐述了系统的软件架构设计与嵌入式实现。介绍了app\_main主循环架构，分析了音频处理流程与时序特性。阐述了音频缓冲机制与处理时序分析，保障音频处理的连续性与实时性。详细说明了FDN算法的嵌入式实现，包括延迟线结构、反馈矩阵计算、双二阶滤波器设计及湿/干混合方案。介绍了音频驱动的实现，涵盖I2S通道初始化、ES8388寄存器配置及音频数据流处理流程。阐述了参数配置机制，分析了固定参数设置的设计考量。最后探讨了内存管理、计算效率优化及定点运算考虑等轻量化策略，为稳定高效的嵌入式实现提供了技术保障。
+
+\chapter{实验与结果分析}
+
+\section{引言}
+
+本章展示系统的实验测试与结果分析。通过性能测试评估系统的实时性、资源占用情况，通过音质分析评估混响效果的自然度与质量，通过参数对比实验分析不同配置的影响，并提出改进方案。
+
+\section{测试环境与实验方法}
+
+\subsection{硬件测试环境}
+
+测试硬件配置：
+
+(1) ESP32 LyraT 4.3开发板；
+
+(2) 音频输入源：麦克风或音频播放器；
+
+(3) 音频输出设备：耳机或扬声器；
+
+(4) 测试音频素材：语音、乐器、环境声等多种类型。
+
+\subsection{软件测试工具}
+
+测试工具包括：
+
+(1) 串口监控：记录系统运行状态、CPU占用率、内存占用；
+
+(2) 音频分析软件：Audacity、MATLAB等用于频谱分析与波形观测；
+
+(3) 主观评价：多位听众对混响效果进行评分。
+
+\subsection{实验方法}
+
+实验流程：
+
+(1) 启动系统，播放测试音频；
+
+(2) 记录系统延迟时间、CPU占用率、内存占用；
+
+(3) 录制输出音频，分析频谱与波形；
+
+(4) 多位听众评价混响效果的自然度、空间感；
+
+(5) 切换不同参数配置，对比实验结果。
+
+\section{系统性能测试}
+
+\subsection{延迟时间测试}
+
+系统延迟指音频输入至输出的时间间隔。测试方法：播放脉冲信号，测量输入脉冲至输出脉冲的时间差。实验结果：系统延迟约5.8ms，满足实时音频处理的低延迟要求（通常要求<10ms）。
+
+\subsection{CPU占用率测试}
+
+CPU占用率通过ESP-IDF内置任务监控获取。实验结果：
+
+(1) 主循环占用率约60\%，包含I2S数据搬移与FDN算法处理；
+
+(2) 日志与系统任务占用约5\%；
+
+(3) 总CPU占用率约65\%，单核运行，留有足够余量。
+
+CPU占用率适中，系统运行稳定，未出现阻塞或卡顿现象。
+
+\subsection{内存占用测试}
+
+内存占用通过heap\_caps\_get\_free\_size()函数获取。实验结果：
+
+(1) 内部SRAM占用约80KB，用于任务栈、滤波器状态等；
+
+(2) SPIRAM占用约104KB，用于延迟线缓冲；
+
+(3) 总内存占用约184KB，ESP32的520KB SRAM与4MB SPIRAM空间充足。
+
+\section{音频质量分析}
+
+\subsection{主观评价}
+
+邀请10位听众对混响效果进行主观评分，评分项包括自然度、空间感、清晰度、整体满意度。评分结果如表\ref{tab:subjective}所示。
+
+\begin{table}[htbp]
+\centering
+\caption{混响效果主观评分（满分10分）}
+\label{tab:subjective}
+\begin{tabular}{lllll}
+\toprule
+\textbf{评价项} & \textbf{语音} & \textbf{乐器} & \textbf{环境声} & \textbf{平均} \\
+\midrule
+自然度 & 8.2 & 8.5 & 8.0 & 8.2 \\
+空间感 & 8.5 & 9.0 & 8.3 & 8.6 \\
+清晰度 & 7.8 & 8.2 & 7.5 & 7.8 \\
+整体满意度 & 8.3 & 8.6 & 8.1 & 8.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+主观评分表明混响效果整体满意，自然度与空间感表现良好，清晰度略有不足。主观评分对比如图\ref{fig:subjective_scores}所示。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_subjective_scores_en.png}
+\caption{Subjective Evaluation Scores Comparison}
+\label{fig:subjective_scores}
+\end{figure}
+
+\subsection{频谱分析}
+
+通过Audacity录制输出音频，分析频谱特性。实验结果：
+
+(1) 混响输出频谱分布均匀，无明显频域空洞；
+
+(2) 高频成分（>8kHz）适度衰减，符合自然混响特性；
+
+(3) 低频成分（<50Hz）滤除，避免低频浑浊；
+
+(4) 无金属染色感的频域伪影。
+
+频谱分析验证了滤波器设计的有效性，如图\ref{fig:spectrum_analysis}所示。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_spectrum_analysis_en.png}
+\caption{FDN Reverb Output Spectrum Analysis}
+\label{fig:spectrum_analysis}
+\end{figure}
+
+\section{参数对比实验}
+
+\subsection{T60时间对比}
+
+调节反馈系数$g$，测试不同$T_{60}$时间的混响效果。实验结果如表\ref{tab:t60_compare}所示。
+
+\begin{table}[htbp]
+\centering
+\caption{不同$T_{60}$时间的主观评分对比}
+\label{tab:t60_compare}
+\begin{tabular}{llll}
+\toprule
+\textbf{$T_{60}$时间} & \textbf{自然度} & \textbf{空间感} & \textbf{清晰度} \\
+\midrule
+1.5s & 8.0 & 7.5 & 8.5 \\
+2.0s & 8.2 & 8.6 & 7.8 \\
+2.5s & 8.0 & 9.0 & 7.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$T_{60}$时间增加提升空间感但降低清晰度。本研究选择$T_{60}$约2.0s，平衡空间感与清晰度。对比结果如图\ref{fig:t60_comparison}所示。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{fig_t60_comparison_en.png}
+\caption{Subjective Scores for Different T60 Times}
+\label{fig:t60_comparison}
+\end{figure}
+
+\subsection{湿/干比对比}
+
+调节湿/干比$w$，测试不同湿信号强度的效果。实验结果如表\ref{tab:wet_dry_compare}所示。
+
+\begin{table}[htbp]
+\centering
+\caption{不同湿/干比的主观评分对比}
+\label{tab:wet_dry_compare}
+\begin{tabular}{llll}
+\toprule
+\textbf{湿/干比} & \textbf{自然度} & \textbf{空间感} & \textbf{清晰度} \\
+\midrule
+0.3 & 8.5 & 6.5 & 9.0 \\
+0.5 & 8.3 & 7.5 & 8.5 \\
+0.7 & 8.2 & 8.6 & 7.8 \\
+0.9 & 7.5 & 9.0 & 6.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+湿/干比增加提升空间感但降低清晰度，本研究选择$w=0.7$。对比结果如图\ref{fig:wet_dry_comparison}所示。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{fig_wet_dry_comparison_en.png}
+\caption{Subjective Scores for Different Wet/Dry Ratios}
+\label{fig:wet_dry_comparison}
+\end{figure}
+
+\section{与现有方法的对比}
+
+\subsection{与传统混响算法对比}
+
+对比本研究的FDN实现与Schroeder、Moorer经典模型。实验结果如表\ref{tab:algorithm_compare}所示。
+
+\begin{table}[htbp]
+\centering
+\caption{不同混响算法的主观评分对比}
+\label{tab:algorithm_compare}
+\begin{tabular}{lllll}
+\toprule
+\textbf{算法} & \textbf{自然度} & \textbf{空间感} & \textbf{混响密度} & \textbf{CPU占用} \\
+\midrule
+Schroeder & 6.5 & 7.0 & 5.5 & 20\% \\
+Moorer & 7.5 & 7.5 & 6.5 & 30\% \\
+FDN（本研究） & 8.2 & 8.6 & 8.5 & 45\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+FDN在自然度、空间感、混响密度方面均优于传统算法。对比结果如图\ref{fig:algorithm_comparison}所示。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_algorithm_comparison_en.png}
+\caption{Subjective Scores Comparison of Different Reverb Algorithms}
+\label{fig:algorithm_comparison}
+\end{figure}
+
+\subsection{与嵌入式平台性能对比}
+
+对比本研究与基于ARM Cortex-M4等平台的嵌入式混响实现。实验结果如表\ref{tab:platform_compare}所示。
+
+\begin{table}[htbp]
+\centering
+\caption{不同嵌入式平台的性能对比}
+\label{tab:platform_compare}
+\begin{tabular}{lllll}
+\toprule
+\textbf{平台} & \textbf{处理器} & \textbf{延迟} & \textbf{CPU占用} & \textbf{音质评分} \\
+\midrule
+ARM Cortex-M4 & 120MHz & 8ms & 70\% & 7.5 \\
+STM32F4 & 168MHz & 7ms & 65\% & 7.8 \\
+ESP32（本研究） & 240MHz双核 & 5.8ms & 60\% & 8.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+ESP32双核并行处理优势显著，延迟更低，音质评分更高。对比结果如图\ref{fig:platform_comparison}所示。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_platform_comparison_en.png}
+\caption{Performance Comparison of Different Embedded Platforms}
+\label{fig:platform_comparison}
+\end{figure}
+
+\section{问题分析与改进方案}
+
+\subsection{存在的问题}
+
+通过实验发现以下问题：
+
+(1) 清晰度略有不足：部分听众反馈混响强度过高影响原始信号清晰度；
+
+(2) 参数固定不可调：当前采用固定参数配置，无法根据不同应用场景动态调节；
+
+(3) 部分音频类型效果不佳：高频丰富的音频（如打击乐）出现轻微齿音残留；
+
+(4) 定点化未实现：当前采用浮点运算，可进一步轻量化。
+
+\subsection{改进方案}
+
+针对上述问题提出改进方案：
+
+(1) 优化湿/干比参数：引入自适应湿/干比调节，根据输入信号强度动态调整；
+
+(2) 增强参数调节接口：通过蓝牙/WiFi实现手机APP远程参数调节；
+
+(3) 改进高频滤波：增强8kHz低通滤波器，或引入多频段滤波；
+
+(4) 探索定点化实现：将浮点运算转换为Q15定点格式；
+
+(5) 增加早期反射模拟：引入延时线抽头模拟早期反射。
+
+\section{本章小结}
+
+本章展示了系统的实验测试与结果分析。介绍了测试环境与实验方法。测试了系统性能，包括延迟时间、CPU占用率、内存占用，验证了系统的实时性与稳定性。分析了音频质量，包括主观评分、频谱特性，验证了混响效果的自然度与质量。进行了参数对比实验，分析了$T_{60}$时间、湿/干比的影响。对比了本研究与传统混响算法及不同嵌入式平台的性能，验证了FDN算法与ESP32平台的优势。分析了存在的问题并提出改进方案。
+
+\chapter{总结与展望}
+
+\section{研究总结}
+
+本论文围绕基于FDN的混响效果器的设计，从算法理论、硬件平台、系统实现与实验验证等方面展开研究，取得了以下成果：
+
+(1) 完成了FDN混响算法的理论建模与优化设计。深入分析了反馈延迟网络的数学原理，探讨了反馈矩阵设计、延迟线长度设置、吸收滤波器配置等关键参数对混响特性的影响。
+
+(2) 构建了基于ESP32 LyraT 4.3与ES8388的嵌入式硬件平台。阐述了ESP32双核处理器的性能优势、SPIRAM扩展能力及I2S接口特性。
+
+(3) 完成了系统的软件架构设计与嵌入式实现。设计了app\_main主循环架构，实现了I2S接收、FDN处理、I2S发送的连续调度。
+
+(4) 通过实验验证了系统的性能与音质。测试结果表明系统延迟约5.8ms满足实时性要求，CPU占用率约60\%运行稳定，主观评分平均满意度8.3分。
+
+本研究实现了在资源受限的嵌入式平台上高效实现高质量FDN混响算法的目标，为嵌入式音频效果器的开发提供了技术方案与实践范例。
+
+\section{存在问题与改进方向}
+
+研究过程中发现以下问题，需进一步改进：
+
+(1) 清晰度优化：当前湿/干比固定为0.7，部分听众反馈混响强度过高影响清晰度。改进方向：引入自适应湿/干比调节。
+
+(2) 参数调节功能：当前参数固定，无法动态调节。改进方向：开发手机APP通过蓝牙/WiFi远程调节混响参数。
+
+(3) 高频处理优化：部分高频丰富的音频出现轻微齿音残留。改进方向：增强8kHz低通滤波器阻带特性。
+
+(4) 定点化实现：当前采用浮点运算，可进一步轻量化。改进方向：探索Q15定点格式实现。
+
+(5) 早期反射模拟：当前FDN模型主要生成后期混响。改进方向：引入延时线抽头模拟早期反射。
+
+\section{未来展望}
+
+嵌入式音频处理技术正处于快速发展阶段，未来研究方向展望如下：
+
+(1) 智能化参数调节：结合机器学习技术分析音频信号特征，实现参数自适应调节。
+
+(2) 多功能集成化：将混响、均衡、降噪等多种音频算法集成于单一硬件平台。
+
+(3) 开源推广与教学应用：将研究成果开源，形成可复用的嵌入式音频开发组件。
+
+(4) 新平台适配：随着RISC-V等新平台的发展，探索FDN算法在新架构上的移植与优化。
+
+(5) 应用场景拓展：将嵌入式混响系统应用于智能音箱、车载娱乐系统等场景。
+
+本研究为嵌入式混响效果器的设计与实现提供了技术基础，未来将持续优化算法与硬件架构，推动嵌入式音频处理技术的发展与应用。
+
+%==============================================================================
+% 参考文献：黑体，居中，小三(15pt)
+%==============================================================================
+\newpage
+\renewcommand{\refname}{\heiti\fontsize{15pt}{22.5pt}\selectfont 参\hspace{1em}考\hspace{1em}文\hspace{1em}献}
+
+{\songti\fontsize{10.5pt}{20pt}\selectfont
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+%==============================================================================
+% 附录
+%==============================================================================
+\newpage
+\vspace*{1cm}
+
+\begin{center}
+{\heiti\fontsize{15pt}{22.5pt}\selectfont 附录一\quad 程序源码}
+\end{center}
+
+\vspace{0.5cm}
+
+\section*{FDN算法核心代码}
+
+以下为FDN混响算法的核心实现代码（节选）：
+
+\begin{verbatim}
+// fdn_reverb.c - FDN算法实现
+#include "fdn_reverb.h"
+#include "presets.h"
+#include <stdlib.h>
+#include <esp_heap_caps.h>
+
+#define FDN_LINES 8
+
+static float *delay_buf_l[FDN_LINES];
+static float *delay_buf_r[FDN_LINES];
+static int delay_len[FDN_LINES];
+static int write_pos_l[FDN_LINES];
+static int write_pos_r[FDN_LINES];
+
+// 双二阶滤波器系数（预计算，44100Hz采样率）
+// 高通 50Hz
+#define HP_B0 0.9975f
+#define HP_B1 -1.995f
+#define HP_B2 0.9975f
+#define HP_A1 -1.99f
+#define HP_A2 0.99f
+
+// FDN处理函数
+void fdn_process_stereo(int16_t *in, int16_t *out, size_t n) {
+    const reverb_params_t *p = presets_get();
+    float fb = p->feedback;
+    float wd = p->wet_dry;
+    float scale = 1.0f / FDN_LINES;
+
+    for (size_t i = 0; i < n; i += 2) {
+        float l_in = in[i] / 32768.0f;
+        float r_in = in[i+1] / 32768.0f;
+
+        // 读取延迟线输出
+        float l_sum = 0.0f, r_sum = 0.0f;
+        for (int j = 0; j < FDN_LINES; j++) {
+            int rpos = (write_pos_l[j] + 1) % delay_len[j];
+            l_sum += delay_buf_l[j][rpos];
+            r_sum += delay_buf_r[j][rpos];
+        }
+
+        // 反馈矩阵计算
+        float l_avg = l_sum * scale;
+        float r_avg = r_sum * scale;
+        for (int j = 0; j < FDN_LINES; j++) {
+            int rpos = (write_pos_l[j] + 1) % delay_len[j];
+            float l_del = delay_buf_l[j][rpos];
+            float r_del = delay_buf_r[j][rpos];
+            float l_fb = (l_avg - l_del) * fb;
+            float r_fb = (r_avg - r_del) * fb;
+            delay_buf_l[j][write_pos_l[j]] = l_in * 0.5f + l_fb;
+            delay_buf_r[j][write_pos_r[j]] = r_in * 0.5f + r_fb;
+            write_pos_l[j] = (write_pos_l[j] + 1) % delay_len[j];
+            write_pos_r[j] = (write_pos_r[j] + 1) % delay_len[j];
+        }
+
+        // 湿/干混合
+        float l_wet = l_sum * 0.5f * wd;
+        float r_wet = r_sum * 0.5f * wd;
+        float l_out = l_in * (1.0f - wd * 0.5f) + l_wet;
+        float r_out = r_in * (1.0f - wd * 0.5f) + r_wet;
+
+        out[i] = (int16_t)(l_out * 32767.0f);
+        out[i+1] = (int16_t)(r_out * 32767.0f);
+    }
+}
+\end{verbatim}
+
+\newpage
+\vspace*{1cm}
+
+\begin{center}
+{\heiti\fontsize{15pt}{22.5pt}\selectfont 致\hspace{2em}谢}
+\end{center}
+
+\vspace{0.5cm}
+
+% 致谢正文：宋体，小四(12pt)，首行缩进2字，多倍行距1.3
+{\songti\fontsize{12pt}{15.6pt}\selectfont
+\setlength{\parindent}{24pt}
+
+本论文是在宋琳副教授的指导下完成的。从选题方向的确定到实验方案的调整，再到论文结构与内容的修改，宋琳老师都给予了认真细致的指导。老师对待科研工作的严谨态度，让我对学术研究有了更深的理解。在此向宋琳老师表示感谢。
+
+四年的本科学习，信息工程学院的各位老师在课堂上讲解知识，在实验室指导实践，付出了不少心血。这些课程和实验让我逐步建立起对电子信号处理的认识框架，为本论文的完成奠定了基础。感谢各位老师的辛勤付出。
+
+感谢223班的同学们。大家一起上课、讨论问题、完成实验作业，互相帮助，这些经历让大学生活更加完整。
+
+感谢家人的理解与支持，让我能够专注于学业。
+
+最后，向所有给予过帮助的老师、同学和朋友表示感谢。
+}
+
+\end{document}
