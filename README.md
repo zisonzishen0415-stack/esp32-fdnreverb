@@ -1,10 +1,28 @@
 # ESP32 FDN Reverb
 
-A Feedback Delay Network (FDN) reverb effect processor implementation on ESP32.
+![Platform](https://img.shields.io/badge/Platform-ESP32-blue)
+![Framework](https://img.shields.io/badge/Framework-ESP--IDF-orange)
+![Language](https://img.shields.io/badge/Language-C-green)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
-## Overview
+**Feedback Delay Network (FDN) real-time audio reverb processor for ESP32.**
 
-This project implements a high-quality FDN reverb algorithm on ESP32 LyraT 4.3 development board for real-time audio processing. Using feedback delay network architecture, it produces natural and smooth reverberation effects.
+A high-quality FDN reverb algorithm implementation on ESP32 LyraT 4.3 development board for real-time audio processing. Using feedback delay network architecture, it produces natural and smooth reverberation effects.
+
+> **Keywords**: ESP32 audio DSP, real-time reverb, feedback delay network, I2S audio processing, embedded audio effects, ES8388 codec, LyraT board
+
+## Demo
+
+<!-- Add demo video/sound samples here -->
+> Audio samples and demo videos can be added to demonstrate the reverb effect quality.
+
+## Why FDN Reverb?
+
+FDN (Feedback Delay Network) produces more natural reverberation than simple delay-based approaches:
+- **Natural decay**: Multiple parallel delay lines create rich, non-metallic reverb
+- **Efficient**: Matrix multiplication allows compact implementation on embedded systems
+- **Flexible**: Parameters easily adjustable for different room sizes and characteristics
+- **Low latency**: ~5.8ms processing time suitable for real-time applications
 
 ### Features
 
